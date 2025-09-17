@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Questionnaire 5D-ASC – Version Française</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&display=swap" rel="stylesheet">
     <style>
         * {
@@ -569,6 +570,8 @@
                 min-width: 100%;
             }
         }
+
+        
     </style>
 </head>
 <body>
@@ -806,14 +809,44 @@
             </div>
 
             <!-- Completion Section -->
-            <div id="completionSection" class="section">
-                <div class="completion-section">
-                    <h2>– Questionnaire terminé – </h2>
-                    <p>Merci pour votre participation. Vous pouvez désormais télécharger un fichier récapitulatif, comprenant une synthèse de vos réponses ainsi que les scores moyens calculés pour chaque dimension évaluée. </p>
-                    <button class="download-btn" onclick="downloadResults()">
-                        📄 Télécharger les résultats
-                    </button>
+<div id="completionSection" class="section">
+    <div class="completion-section">
+                <h2>— Questionnaire terminé —</h2>
+                <p>Merci pour votre participation. Voici une visualisation de vos résultats :</p>
+                
+                <!-- Container pour le radar chart -->
+                <div style="
+                    max-width: 500px;
+                    margin: 2rem auto;
+                    padding: 2rem;
+                    background: rgba(255, 255, 255, 0.1);
+                    border-radius: 20px;
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+                    backdrop-filter: blur(10px);
+                    position: relative;
+                    overflow: hidden;">
+                    
+                    <!-- Effet de luminescence en arrière-plan -->
+                    <div style="
+                        position: absolute;
+                        inset: 0;
+                        z-index: 0;
+                        border-radius: 20px;
+                        filter: blur(15px);
+                        background: radial-gradient(circle at 30% 30%, rgba(255, 223, 162, 0.3) 0%, transparent 50%),
+                                    radial-gradient(circle at 70% 70%, rgba(181, 200, 225, 0.3) 0%, transparent 50%),
+                                    radial-gradient(circle at 50% 90%, rgba(193, 230, 204, 0.3) 0%, transparent 50%);
+                        animation: blobWiggle 10s ease-in-out infinite;">
+                    </div>
+                    
+                    <canvas id="resultsRadarChart" style="position: relative; z-index: 1;"></canvas>
                 </div>
+                
+                <p style="margin-top: 2rem;">Vous pouvez désormais télécharger un fichier récapitulatif complet.</p>
+                <button class="download-btn" onclick="downloadResults()">
+                    📄 Télécharger les résultats
+                </button>
             </div>
         </div>
     </div>
@@ -926,69 +959,49 @@
 
         // Items pour la version 11D-ASC (42 items sélectionnés)
         const items11D = [
-            // Anxiété
-            {id: 32, text: "J'ai eu peur que l'état dans lequel j'étais dure pour toujours.", subscale: "Anxiété"},
-            {id: 44, text: "Tout m'est apparu déformé de manière terrifiante.", subscale: "Anxiété"},
-            {id: 46, text: "J'ai perçu mon environnement comme étrange et bizarre.", subscale: "Anxiété"},
-            {id: 89, text: "J'ai eu l'impression que quelque chose de terrible allait arriver.", subscale: "Anxiété"},
-            {id: 43, text: "J'ai eu peur sans être capable de dire exactement pourquoi.", subscale: "Anxiété"},
-            {id: 56, text: "Je me suis senti menacé.", subscale: "Anxiété"},
-            
-            // Perte du contrôle et de la cognition
-            {id: 27, text: "J'ai eu des difficultés à prendre même la plus petite décision.", subscale: "Perte du contrôle"},
-            {id: 38, text: "J'ai eu des difficultés à distinguer les choses importantes de celles sans importance.", subscale: "Perte du contrôle"},
-            {id: 47, text: "Je me suis senti comme paralysé.", subscale: "Perte du contrôle"},
-            {id: 67, text: "J'ai été incapable d'achever une pensée, ma pensée s'est interrompue à plusieurs reprises.", subscale: "Perte du contrôle"},
-            {id: 64, text: "Je me suis senti isolé de tout et de tout le monde.", subscale: "Perte du contrôle"},
             {id: 8, text: "Je me suis senti comme une marionnette.", subscale: "Perte du contrôle"},
-            {id: 78, text: "J'ai eu l'impression de ne plus avoir ma propre volonté.", subscale: "Perte du contrôle"},
-            
-            // Sortie de corps
-            {id: 63, text: "Ça a été comme si je flottais.", subscale: "Sortie de corps"},
-            {id: 26, text: "Il m'a semblé ne plus avoir de corps.", subscale: "Sortie de corps"},
-            {id: 62, text: "J'ai eu l'impression d'être en dehors de mon corps.", subscale: "Sortie de corps"},
-            
-            // Synesthésie audiovisuelle
-            {id: 20, text: "Les bruits ont semblé influencer ce que je voyais.", subscale: "Synesthésie audiovisuelle"},
-            {id: 23, text: "Les formes des choses ont semblé changer avec les sons et les bruits.", subscale: "Synesthésie audiovisuelle"},
-            {id: 75, text: "La couleur des choses a semblé altérée par les sons ou les bruits.", subscale: "Synesthésie audiovisuelle"},
-            
-            // Altération élément visuel
-            {id: 33, text: "J'ai vu des lumières ou des flashs lumineux dans le noir total ou les yeux fermés.", subscale: "Altération visuelle"},
-            {id: 14, text: "J'ai vu des motifs réguliers dans le noir complet ou les yeux fermés.", subscale: "Altération visuelle"},
-            {id: 22, text: "J'ai vu des couleurs face à moi dans le noir total ou avec les yeux fermés.", subscale: "Altération visuelle"},
-            
-            // Vivacité
-            {id: 82, text: "Mon imagination a été très vive.", subscale: "Vivacité"},
-            {id: 39, text: "J'ai vu des scènes défiler dans le noir total ou avec mes yeux fermés.", subscale: "Vivacité"},
-            {id: 72, text: "J'ai pu voir des images de mon passé ou de mon imagination de manière extrêmement claire.", subscale: "Vivacité"},
-            
-            // Sentiment d'unité
+            {id: 9, text: "J'ai eu le sentiment d'être connecté à un pouvoir supérieur.", subscale: "Expérience spirituelle"},
+            {id: 12, text: "J'ai ressenti un plaisir sans limites.", subscale: "Plénitude"},
+            {id: 14, text: "J'ai vu des motifs réguliers dans le noir complet ou les yeux fermés.", subscale: "Img. élémentaire"},
             {id: 18, text: "Tout a semblé s'unir pour ne faire qu'un.", subscale: "Sentiment d'unité"},
+            {id: 20, text: "Les bruits ont semblé influencer ce que je voyais.", subscale: "Synesthésie"},
+            {id: 22, text: "J'ai vu des couleurs face à moi dans le noir total ou avec les yeux fermés.", subscale: "Img. élémentaire"},
+            {id: 23, text: "Les formes des choses ont semblé changer avec les sons et les bruits.", subscale: "Synesthésie"},
+            {id: 26, text: "Il m'a semblé ne plus avoir de corps.", subscale: "Sortie de corps"},
+            {id: 27, text: "J'ai eu des difficultés à prendre même la plus petite décision.", subscale: "Perte du contrôle"},
+            {id: 28, text: "Les choses de tous les jours ont eu une signification particulière.", subscale: "Perceptions"},
+            {id: 31, text: "Les choses autour de moi ont eu un nouveau sens étrange pour moi.", subscale: "Perceptions"},
+            {id: 32, text: "J'ai eu peur que l'état dans lequel j'étais dure pour toujours.", subscale: "Anxiété"},
+            {id: 33, text: "J'ai vu des lumières ou des flashs lumineux dans le noir total ou les yeux fermés.", subscale: "Img. élémentaire"},
             {id: 34, text: "Il m'a semblé que mon environnement et moi ne faisions qu'un.", subscale: "Sentiment d'unité"},
+            {id: 38, text: "J'ai eu des difficultés à distinguer les choses importantes de celles sans importance.", subscale: "Perte du contrôle"},
+            {id: 39, text: "J'ai vu des scènes défiler dans le noir total ou avec mes yeux fermés.", subscale: "Img. complexe"},
             {id: 41, text: "J'ai vécu un sentiment d'éternité.", subscale: "Sentiment d'unité"},
             {id: 42, text: "Les conflits et les contradictions ont semblé s'évanouir.", subscale: "Sentiment d'unité"},
-            {id: 52, text: "J'ai ressenti le passé, le présent et le futur comme un tout.", subscale: "Sentiment d'unité"},
-            
-            // Expérience spirituelle
-            {id: 9, text: "J'ai eu le sentiment d'être connecté à un pouvoir supérieur.", subscale: "Expérience spirituelle"},
-            {id: 81, text: "J'ai vécu une sorte d'émerveillement.", subscale: "Expérience spirituelle"},
-            {id: 94, text: "Mon expérience a eu des aspects religieux.", subscale: "Expérience spirituelle"},
-            
-            // Perspicacité
+            {id: 43, text: "J'ai eu peur sans être capable de dire exactement pourquoi.", subscale: "Anxiété"},
+            {id: 44, text: "Tout m'est apparu déformé de manière terrifiante.", subscale: "Anxiété"},
+            {id: 46, text: "J'ai perçu mon environnement comme étrange et bizarre.", subscale: "Anxiété"},
+            {id: 47, text: "Je me suis senti comme paralysé.", subscale: "Perte du contrôle"},
             {id: 50, text: "J'ai eu des ressentis très profonds.", subscale: "Perspicacité"},
+            {id: 52, text: "J'ai ressenti le passé, le présent et le futur comme un tout.", subscale: "Sentiment d'unité"},
+            {id: 54, text: "Les objets autour de moi m'évoquaient bien plus d'émotions que d'habitude.", subscale: "Perceptions"},
+            {id: 56, text: "Je me suis senti menacé.", subscale: "Anxiété"},
+            {id: 62, text: "J'ai eu l'impression d'être en dehors de mon corps.", subscale: "Sortie de corps"},
+            {id: 63, text: "Ça a été comme si je flottais.", subscale: "Sortie de corps"},
+            {id: 64, text: "Je me suis senti isolé de tout et de tout le monde.", subscale: "Perte du contrôle"},
+            {id: 67, text: "J'ai été incapable d'achever une pensée, ma pensée s'est interrompue à plusieurs reprises.", subscale: "Perte du contrôle"},
             {id: 69, text: "J'ai gagné en clarté et fait des connexions entre des sujets et des concepts qui me rendaient perplexe avant.", subscale: "Perspicacité"},
+            {id: 72, text: "J'ai pu voir des images de mon passé ou de mon imagination de manière extrêmement claire.", subscale: "Img. complexe"},
+            {id: 75, text: "La couleur des choses a semblé altérée par les sons ou les bruits.", subscale: "Synesthésie"},
             {id: 77, text: "J'ai eu des pensées très originales.", subscale: "Perspicacité"},
-            
-            // Plénitude
+            {id: 78, text: "J'ai eu l'impression de ne plus avoir ma propre volonté.", subscale: "Perte du contrôle"},
+            {id: 81, text: "J'ai vécu une sorte d'émerveillement.", subscale: "Expérience spirituelle"},
+            {id: 82, text: "Mon imagination a été très vive.", subscale: "Img. complexe"},
             {id: 86, text: "J'ai vécu une grande paix intérieure.", subscale: "Plénitude"},
+            {id: 89, text: "J'ai eu l'impression que quelque chose de terrible allait arriver.", subscale: "Anxiété"},
             {id: 91, text: "J'ai vécu l'amour universel.", subscale: "Plénitude"},
-            {id: 12, text: "J'ai ressenti un plaisir sans limites.", subscale: "Plénitude"},
-            
-            // Changement des perceptions
-            {id: 54, text: "Les objets autour de moi m'évoquaient bien plus d'émotions que d'habitude.", subscale: "Changement des perceptions"},
-            {id: 28, text: "Les choses de tous les jours ont eu une signification particulière.", subscale: "Changement des perceptions"},
-            {id: 31, text: "Les choses autour de moi ont eu un nouveau sens étrange pour moi.", subscale: "Changement des perceptions"}
+            {id: 94, text: "Mon expérience a eu des aspects religieux.", subscale: "Expérience spirituelle"}
+
         ];
 
 // Mapping des IDs des items 11D vers leurs subscales pour calculer depuis 5D
@@ -996,14 +1009,14 @@ const subscaleMapping = {
     "Anxiété": [32, 44, 46, 89, 43, 56],
     "Perte du contrôle": [27, 38, 47, 67, 64, 8, 78],
     "Sortie de corps": [63, 26, 62],
-    "Synesthésie audiovisuelle": [20, 23, 75],
-    "Altération visuelle": [33, 14, 22],
-    "Vivacité": [82, 39, 72],
-    "Sentiment d'unité": [18, 34, 41, 42, 52],
+    "Synesthésie": [20, 23, 75],
+    "Img. élémentaire": [33, 14, 22],
+    "Img. complexe": [82, 39, 72],
+    "Sent@ment d'unité": [18, 34, 41, 42, 52],
     "Expérience spirituelle": [9, 81, 94],
     "Perspicacité": [50, 69, 77],
     "Plénitude": [86, 91, 12],
-    "Changement des perceptions": [54, 28, 31]
+    "Perceptions": [54, 28, 31]
 };
 
         function selectVersion(version, itemCount) {
@@ -1181,6 +1194,118 @@ currentItems.forEach(item => {
             updateProgressBar();
         }
 
+function createRadarChart() {
+    const ctx = document.getElementById('resultsRadarChart').getContext('2d');
+    
+    let labels = [];
+    let data = [];
+    
+    if (currentVersion === '5D') {
+        // Utiliser les dimensions 5D
+        const dimensionScores = {};
+        items5D.forEach(item => {
+            const score = responses['item_' + item.id];
+            const dimension = item.dimension;
+            
+            if (!dimensionScores[dimension]) {
+                dimensionScores[dimension] = { total: 0, count: 0 };
+            }
+            
+            dimensionScores[dimension].total += score;
+            dimensionScores[dimension].count += 1;
+        });
+        
+        // Calculer les moyennes
+        for (const dimension in dimensionScores) {
+            labels.push(dimension);
+            data.push((dimensionScores[dimension].total / dimensionScores[dimension].count).toFixed(1));
+        }
+    } else {
+        // Utiliser les subscales 11D
+        const subscaleScores = {};
+        items11D.forEach(item => {
+            const score = responses['item_' + item.id];
+            const subscale = item.subscale;
+            
+            if (!subscaleScores[subscale]) {
+                subscaleScores[subscale] = { total: 0, count: 0 };
+            }
+            
+            subscaleScores[subscale].total += score;
+            subscaleScores[subscale].count += 1;
+        });
+        
+        // Calculer les moyennes
+        for (const subscale in subscaleScores) {
+            labels.push(subscale);
+            data.push((subscaleScores[subscale].total / subscaleScores[subscale].count).toFixed(1));
+        }
+    }
+    
+    new Chart(ctx, {
+        type: 'radar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: `Moyennes ${currentVersion}-ASC`,
+                data: data,
+                borderColor: 'rgba(124, 144, 232, 0.8)',
+                backgroundColor: 'rgba(124, 144, 232, 0.2)',
+                borderWidth: 3,
+                pointBackgroundColor: 'rgba(124, 144, 232, 1)',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 6,
+                pointHoverRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            scales: {
+                r: {
+                    beginAtZero: true,
+                    max: 100,
+                    min: 0,
+                    ticks: {
+                        stepSize: 20,
+                        color: 'rgba(60, 67, 76, 0.7)',
+                        font: {
+                            size: 11
+                        }
+                    },
+                    grid: {
+                        color: 'rgba(60, 67, 76, 0.2)'
+                    },
+                    angleLines: {
+                        color: 'rgba(60, 67, 76, 0.2)'
+                    },
+                    pointLabels: {
+                        color: '#3c434c',
+                        font: {
+                            size: 12,
+                            weight: '500'
+                        }
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                    titleColor: '#3c434c',
+                    bodyColor: '#3c434c',
+                    borderColor: 'rgba(124, 144, 232, 0.3)',
+                    borderWidth: 1,
+                    cornerRadius: 8
+                }
+            }
+        }
+    });
+}
+
         function updateVasValue(id, value) {
     const valueElement = document.getElementById(`value_${id}`);
     const sliderElement = document.getElementById(`item_${id}`);
@@ -1225,20 +1350,28 @@ currentItems.forEach(item => {
         }
 
         function finishQuestionnaire() {
-            const items = currentVersion === '5D' ? items5D : items11D;
-            
-            // Vérifier que toutes les questions ont une réponse ET que les sliders ont été touchés
-            const missingResponses = items.filter(item => {
-    return responses['item_' + item.id] === undefined;
-});
+    const items = currentVersion === '5D' ? items5D : items11D;
+    
+    // Vérifier que toutes les questions ont une réponse
+    const missingResponses = items.filter(item => {
+        return responses['item_' + item.id] === undefined;
+    });
 
-if (missingResponses.length > 0) {
-    alert(`Il manque ${missingResponses.length} réponse(s). Veuillez ajuster tous les curseurs pour enregistrer vos réponses (la valeur doit devenir verte).`);
-    return;
+    if (missingResponses.length > 0) {
+        alert(`Il manque ${missingResponses.length} réponse(s). Veuillez ajuster tous les curseurs pour enregistrer vos réponses (la valeur doit devenir verte).`);
+        return;
+    }
+    
+    responses.completionTime = new Date().toISOString();
+    goToSection('completionSection');
+    
+    // Générer le radar chart après un petit délai pour s'assurer que le canvas est rendu
+    setTimeout(() => {
+        createRadarChart();
+    }, 100);
 }
-            responses.completionTime = new Date().toISOString();
-            goToSection('completionSection');
-        }
+
+
         function downloadResults() {
     try {
         const items = currentVersion === '5D' ? items5D : items11D;
@@ -1455,6 +1588,9 @@ if (currentVersion === '5D') {
         document.addEventListener('DOMContentLoaded', function() {
             updateProgressBar();
         });
+
+
+
     </script>
 <footer style="
 font-size: 0.8rem;
