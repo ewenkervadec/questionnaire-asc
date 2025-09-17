@@ -991,6 +991,21 @@
             {id: 31, text: "Les choses autour de moi ont eu un nouveau sens étrange pour moi.", subscale: "Changement des perceptions"}
         ];
 
+// Mapping des IDs des items 11D vers leurs subscales pour calculer depuis 5D
+const subscaleMapping = {
+    "Anxiété": [32, 44, 46, 89, 43, 56],
+    "Perte du contrôle": [27, 38, 47, 67, 64, 8, 78],
+    "Sortie de corps": [63, 26, 62],
+    "Synesthésie audiovisuelle": [20, 23, 75],
+    "Altération visuelle": [33, 14, 22],
+    "Vivacité": [82, 39, 72],
+    "Sentiment d'unité": [18, 34, 41, 42, 52],
+    "Expérience spirituelle": [9, 81, 94],
+    "Perspicacité": [50, 69, 77],
+    "Plénitude": [86, 91, 12],
+    "Changement des perceptions": [54, 28, 31]
+};
+
         function selectVersion(version, itemCount) {
             currentVersion = version;
             totalItems = itemCount;
@@ -1229,23 +1244,38 @@ if (missingResponses.length > 0) {
         const items = currentVersion === '5D' ? items5D : items11D;
 
         // Calculer les moyennes par dimension/subscale
-        const dimensionScores = {};
-        let totalScore = 0;
-        let itemCount = 0;
+        // Calculer les moyennes par dimension/subscale
+const dimensionScores = {};
+const subscaleScores = {}; // Nouveau : pour les 11 subscales
+let totalScore = 0;
+let itemCount = 0;
 
-        items.forEach(item => {
-            const score = responses['item_' + item.id];
-            const dimension = currentVersion === '11D' ? item.subscale : item.dimension;
+items.forEach(item => {
+    const score = responses['item_' + item.id];
+    const dimension = currentVersion === '11D' ? item.subscale : item.dimension;
 
-            if (!dimensionScores[dimension]) {
-                dimensionScores[dimension] = { total: 0, count: 0 };
+    if (!dimensionScores[dimension]) {
+        dimensionScores[dimension] = { total: 0, count: 0 };
+    }
+
+    dimensionScores[dimension].total += score;
+    dimensionScores[dimension].count += 1;
+    totalScore += score;
+    itemCount += 1;
+});
+
+// Si version 5D, calculer aussi les subscales 11D
+if (currentVersion === '5D') {
+    for (const subscale in subscaleMapping) {
+        subscaleScores[subscale] = { total: 0, count: 0 };
+        subscaleMapping[subscale].forEach(itemId => {
+            if (responses['item_' + itemId] !== undefined) {
+                subscaleScores[subscale].total += responses['item_' + itemId];
+                subscaleScores[subscale].count += 1;
             }
-
-            dimensionScores[dimension].total += score;
-            dimensionScores[dimension].count += 1;
-            totalScore += score;
-            itemCount += 1;
         });
+    }
+}
 
         // Calculer les moyennes
         const dimensionAverages = {};
@@ -1253,6 +1283,14 @@ if (missingResponses.length > 0) {
             dimensionAverages[dimension] = (dimensionScores[dimension].total / dimensionScores[dimension].count).toFixed(2);
         }
         const overallAverage = (totalScore / itemCount).toFixed(2);
+
+// Calculer les moyennes des subscales (si version 5D)
+const subscaleAverages = {};
+if (currentVersion === '5D') {
+    for (const subscale in subscaleScores) {
+        subscaleAverages[subscale] = (subscaleScores[subscale].total / subscaleScores[subscale].count).toFixed(2);
+    }
+}
 
         // Générer l'ID et la date
         const participantId = 'P_' + Date.now();
@@ -1312,6 +1350,32 @@ if (missingResponses.length > 0) {
         ];
         XLSX.utils.book_append_sheet(workbook, worksheet2, 'Moyennes_Dimensions');
 
+// FEUILLE 3 : Subscales 11D (si version 5D)
+if (currentVersion === '5D') {
+    const subscaleData = [];
+    subscaleData.push(['Participant_ID', 'Version_Origine', 'Subscale_11D', 'Moyenne', 'Nombre_Items']);
+    for (const subscale in subscaleAverages) {
+        subscaleData.push([
+            participantId,
+            '11D-ASC (calculé depuis 5D)',
+            subscale,
+            parseFloat(subscaleAverages[subscale]),
+            subscaleScores[subscale].count
+        ]);
+    }
+
+    const worksheet3 = XLSX.utils.aoa_to_sheet(subscaleData);
+    worksheet3['!cols'] = [
+        { wch: 15 },
+        { wch: 25 },
+        { wch: 25 },
+        { wch: 12 },
+        { wch: 15 }
+    ];
+    XLSX.utils.book_append_sheet(workbook, worksheet3, 'Subscales_11D');
+}
+
+
         // FEUILLE 3 : Résumé participant
         const participantSummary = [];
         participantSummary.push(['Informations Participant']);
@@ -1338,6 +1402,22 @@ if (missingResponses.length > 0) {
         participantSummary.push(['']);
         participantSummary.push(['MOYENNE TOTALE', parseFloat(overallAverage), itemCount]);
 
+// Ajouter les subscales 11D si version 5D
+if (currentVersion === '5D') {
+    participantSummary.push(['']);
+    participantSummary.push(['Subscales 11D-ASC (calculées)']);
+    participantSummary.push(['']);
+    participantSummary.push(['Subscale', 'Moyenne', 'Items']);
+    const sortedSubscales = Object.keys(subscaleAverages).sort();
+    sortedSubscales.forEach(subscale => {
+        participantSummary.push([
+            subscale,
+            parseFloat(subscaleAverages[subscale]),
+            subscaleScores[subscale].count
+        ]);
+    });
+}
+
         const worksheet3 = XLSX.utils.aoa_to_sheet(participantSummary);
         worksheet3['!cols'] = [
             { wch: 25 },
@@ -1356,7 +1436,7 @@ if (missingResponses.length > 0) {
             summaryText += `📑 Résumé de vos résultats :\n`;
             summaryText += `• Moyenne générale : ${overallAverage}/100\n`;
             summaryText += `• Version : ${currentVersion}-ASC (${itemCount} items)\n\n`;
-            summaryText += `Le fichier Excel contient 3 onglets :\n`;
+            summaryText += `Le fichier Excel contient plusieurs onglets :\n`;
             summaryText += `• Données détaillées\n`;
             summaryText += `• Moyennes par dimension\n`;
             summaryText += `• Résumé participant\n\n`;
