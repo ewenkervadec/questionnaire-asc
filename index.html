@@ -4,833 +4,1176 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Questionnaire 5D-ASC – Version Française</title>
+    <meta name="description" content="Passation en ligne de l'échelle 5D-ASC et de ses 11 sous-échelles OAV, version française validée (Kervadec et al., 2026). Aucune donnée collectée : les réponses ne quittent pas votre appareil.">
+
+   
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#ECE7DF">
+
+  
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ewenkervadec.github.io/questionnaire_asc/">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Questionnaire 5D-ASC">
+    <meta property="og:title" content="Questionnaire 5D-ASC — Version française">
+    <meta property="og:description" content="Échelle à 5 Dimensions pour États Altérés de Conscience, et ses 11 sous-échelles OAV. Version française validée, Kervadec et al. 2026.">
+    <meta property="og:image" content="https://ewenkervadec.github.io/questionnaire_asc/og-image.png">
+    <meta property="og:image:secure_url" content="https://ewenkervadec.github.io/questionnaire_asc/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Six formes organiques en couronne — turquoise, ambre, corail, violet, vert et bleu — chacune pâle avec un noyau saturé, ceinturées d'une frontière en pointillés, à côté du titre 5D-ASC.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Questionnaire 5D-ASC — Version française">
+    <meta name="twitter:description" content="Échelle à 5 Dimensions pour États Altérés de Conscience, et ses 11 sous-échelles OAV. Version française validée.">
+    <meta name="twitter:image" content="https://ewenkervadec.github.io/questionnaire_asc/og-image.png">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
-    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=gambetta@400,401,500&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+/* ============================================================
+   0. TOKENS — palette verrouillée du studio (R/palette.R)
+   ============================================================ */
+:root{
+    /* Typo */
+    --font-sans: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font-display: 'Euclid Circular B Bold', 'Satoshi', var(--font-sans);
+    --font-subtitle: 'Euclid Circular B Medium', 'Satoshi', var(--font-sans);
+    --font-serif: 'Gambetta', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
 
-        body {
-            font-family: 'Helvetica', Helvetica, Helvetica, Helvetica, Helvetica;
-            line-height: 1.6;
-            color: #3b434c;
-            background: linear-gradient(0deg, #f5f5f5 0%, #ffffff 100%);
-            
-            min-height: 100vh;
-        }
-        .satoshi-title {
-    font-family: 'Satoshi', sans-serif;
-}
-.container {
-    max-width: 800px;
-    margin: 4rem auto;
-    background: white;
-    min-height: auto;
-    padding: 2rem; /* padding intérieur sur tous les côtés */
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    border-radius: 75px;
+    --teal:   #4CC3C9;  --teal-wash:   #D7EFF1;
+    --amber:  #EFBB2F;  --amber-wash:  #FCEBC4;
+    --coral:  #F0785E;  --coral-wash:  #FADAD3;
+    --violet: #B473D2;  --violet-wash: #E6DAF1;
+    --green:  #74BF44;  --green-wash:  #DFEDD2;
+    --blue:   #5487D6;  --blue-wash:   #DEE7F6;
+
+    --paper-00:#FFFFFF;
+    --paper-01:#FAF7F2;
+    --paper-02:#F2EDE4;
+    --paper-03:#E8E1D4;
+    --grey-01: #D5D3CE;
+    --grey-02: #B4B1AA;
+    --grey-03: #8E8B85;
+    --grey-04: #66635D;
+    --ink-01:  #3A3835;
+    --ink-02:  #26241F;
+    --ink-03:  #12110F;
+
+    --sp-cream:   #F7E3C8;
+    --sp-apricot: #F5A25A;
+    --sp-coral:   #F0523F;
+    --sp-rose:    #F27FA8;
+    --sp-lilac:   #A98BD8;
+    --sp-slate:   #6E93C4;
+    --sp-teal:    #3EB8A6;
+    --sp-mint:    #8CC97A;
+    --sp-amber:   #F6C15E;
+
+    --accent-a: #4E7396;
+    --accent-b: #7E5FA9;
+    --accent-soft-a: #6E93C4;
+    --accent-soft-b: #A98BD8;
+    --accent-wash: #EEF0F4;
+    --ok: var(--green);
+    --ok-wash: var(--green-wash);
+    --danger: var(--coral);
+
+
+    --r-xs: 10px;  --r-sm: 14px;  --r-md: 20px;
+    --r-lg: 28px;  --r-xl: 38px;  --r-pill: 999px;
+
+ 
+    --sh-1: 0 1px 2px rgba(38,36,31,.04), 0 2px 8px rgba(38,36,31,.05);
+    --sh-2: 0 2px 6px rgba(38,36,31,.04), 0 12px 30px rgba(38,36,31,.08);
+    --sh-3: 0 4px 14px rgba(38,36,31,.05), 0 30px 70px rgba(38,36,31,.11);
+    --inner-lip: inset 0 1px 0 rgba(255,255,255,.85);
+    --ring: 0 0 0 3px rgba(78,115,150,.32);
+
+ 
+    --spring: cubic-bezier(.34,1.4,.5,1);
+    --ease:   cubic-bezier(.22,.61,.36,1);
+
+    --pad-x: clamp(1.1rem, 4vw, 2.75rem);
 }
 
-/* Ajustement spécifique pour les petits écrans */
-@media (max-width: 768px) {
-    .container {
-        margin: 2rem 1rem; /* 2rem en haut/bas, 1rem à gauche/droite */
-        padding: 1.5rem;
-    }
-}
+*, *::before, *::after{ margin:0; padding:0; box-sizing:border-box; }
 
-.header {
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+
+body{
     position: relative;
-    z-index: 1;
-    color: white;
-    padding: 1rem;
-    text-align: center;
-    border-radius: 50px;
-    margin-bottom: -1rem;
-    overflow: hidden;
-    border: 0.5px solid #ffffff;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-    background: none;
-}
-
-.header::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    border-radius: 50px;
-    filter: blur(20px);
-    background: radial-gradient(circle at 20% 30%, #ffdfa2 0%, transparent 30%),
-                radial-gradient(circle at 40% 40%, #d8aec9 0%, transparent 30%),
-                radial-gradient(circle at 50% 50%, #b5c8e1 10%, transparent 30%),
-                radial-gradient(circle at 60% 20%, #c1e6cc 0%, transparent 30%),
-                radial-gradient(circle at 30% 80%, #eaba96 0%, transparent 30%),
-                radial-gradient(circle at 50% 80%, #eed4bf 0%, transparent 30%),
-                radial-gradient(circle at 90% 90%, #ffdfa2 0%, transparent 30%),
-                radial-gradient(circle at 90% 40%, #d8aec9 0%, transparent 30%),
-                radial-gradient(circle at 0% 40%, #d8aec9 10%, transparent 30%),
-                radial-gradient(circle at 70% 70%, #b5c8e1 20%, transparent 30%),
-                radial-gradient(circle at 60% 20%, #c1e6cc 0%, transparent 30%),
-                radial-gradient(circle at 10% 90%, #c1e6cc 10%, transparent 30%),
-                radial-gradient(circle at 10% 10%, #eaba96 0%, transparent 30%);
-    animation: blobWiggle 13s ease-in-out infinite;
-    background-size: 170% 170%;
-}
-
-.header h1,
-.header p {
-    position: relative;
-    z-index: 1;
-}
-
-@keyframes blobWiggle {
-    0% {
-        background-position: 0% 0%;
-    }
-    25% {
-        background-position: 50% 50%;
-    }
-    50% {
-        background-position: 100% 0%;
-    }
-    75% {
-        background-position: 50% 100%;
-    }
-    100% {
-        background-position: 0% 0%;
-    }
-}
-
-        .header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            font-weight: 300;
-        }
-
-        .header p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-
-        .content {
-    padding: 2rem 2rem 2rem 2rem;
-}
-
-        .version-selector {
-            background: #f8f9fa;
-            border-radius: 50px;
-            padding: 2rem;
-            margin-bottom: -1rem;
-            text-align: center;
-        }
-
-        .version-selector h2 {
-            margin-bottom: 1.5rem;
-            color: #2c3e50;
-        }
-
-        .version-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .version-btn {
-            background: white;
-            border: 2px solid #3a4651;
-            color: #3a4651;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            min-width: 200px;
-        }
-
-        .version-btn:hover,
-.version-btn.active {
-    position: relative;
-    color: white;
-    border: 2px solid white;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-    overflow: hidden;
-    z-index: 1;
-}
-
-.version-btn:hover::before,
-.version-btn.active::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    filter: blur(12px);
-    background: radial-gradient(circle at 20% 30%, #ffdfa2 0%, transparent 30%),
-                radial-gradient(circle at 40% 40%, #d8aec9 0%, transparent 30%),
-                radial-gradient(circle at 50% 50%, #b5c8e1 10%, transparent 30%),
-                radial-gradient(circle at 60% 20%, #c1e6cc 0%, transparent 30%),
-                radial-gradient(circle at 30% 80%, #eaba96 0%, transparent 30%),
-                radial-gradient(circle at 50% 80%, #eed4bf 0%, transparent 30%),
-                radial-gradient(circle at 90% 90%, #ffdfa2 0%, transparent 30%),
-                radial-gradient(circle at 90% 40%, #d8aec9 0%, transparent 30%),
-                radial-gradient(circle at 0% 40%, #d8aec9 10%, transparent 30%),
-                radial-gradient(circle at 70% 70%, #b5c8e1 20%, transparent 30%),
-                radial-gradient(circle at 60% 20%, #c1e6cc 0%, transparent 30%),
-                radial-gradient(circle at 10% 90%, #c1e6cc 10%, transparent 30%),
-                radial-gradient(circle at 10% 10%, #eaba96 0%, transparent 30%);
-    background-size: 200% 200%;
-    animation: blobWiggle 12s ease-in-out infinite;
-}
-
-.version-btn:hover span,
-.version-btn.active span {
-    position: relative;
-    z-index: 1;
-}
-
-@keyframes blobWiggle {
-    0%   { background-position: 0% 0%; }
-    25%  { background-position: 50% 50%; }
-    50%  { background-position: 100% 0%; }
-    75%  { background-position: 50% 100%; }
-    100% { background-position: 0% 0%; }
-}
-
-@media (max-width: 768px) {
-    .version-btn:hover, .version-btn.active {
-        background-size: cover;
-    }
-}
-
-.pdf-btn {
-    background: white;
-    border: 2px solid #dc3545;
-    color: #dc3545;
-    padding: 1rem 2rem;
-    border-radius: 50px;
-    cursor: pointer;
+    font-family: var(--font-sans);
     font-size: 1rem;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    min-width: 280px;
-    margin-top: 1.5rem;
-    display: inline-block;
-    text-decoration: none;
+    line-height: 1.65;
+    color: var(--ink-01);
+    background: #ECE7DF;
+    background-image:
+        radial-gradient(62rem 34rem at 8% -8%,  rgba(246,169,120,.30), transparent 62%),
+        radial-gradient(56rem 30rem at 96% 4%,  rgba(178,152,214,.28), transparent 62%),
+        radial-gradient(52rem 28rem at 44% 106%, rgba(104,182,174,.24), transparent 64%),
+        radial-gradient(40rem 24rem at 78% 62%, rgba(238,196,110,.20), transparent 66%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-.pdf-btn:hover {
-    position: relative;
-    color: white;
-    border: 2px solid white;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
-    overflow: hidden;
-    z-index: 1;
+body::after{
+    content:"";
+    position:fixed; inset:0;
+    z-index:9999;
+    pointer-events:none;
+    opacity:.28;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
 }
 
-.pdf-btn:hover::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    filter: blur(12px);
-    background: radial-gradient(circle at 20% 30%, #ffb3ba 0%, transparent 30%),
-                radial-gradient(circle at 60% 20%, #ff9999 0%, transparent 30%),
-                radial-gradient(circle at 40% 40%, #ff6b6b 0%, transparent 30%),
-                radial-gradient(circle at 80% 80%, #e74c3c 0%, transparent 30%),
-                radial-gradient(circle at 10% 90%, #dc3545 10%, transparent 30%);
-    background-size: 200% 200%;
-    animation: blobWiggle 12s ease-in-out infinite;
-}
+::selection{ background: rgba(180,115,210,.24); }
+:focus-visible{ outline:none; box-shadow: var(--ring); border-radius: var(--r-xs); }
 
-.pdf-btn:hover span {
-    position: relative;
-    z-index: 1;
-}
+/* ============================================================
+   1. POLICES LOCALES
+   ============================================================ */
+@font-face{ font-family:'Euclid Circular B Bold';   src:url('Euclid Circular B Bold.ttf')   format('truetype'); font-weight:normal; font-style:normal; font-display:swap; }
+@font-face{ font-family:'Euclid Circular B Medium'; src:url('Euclid Circular B Medium.ttf') format('truetype'); font-weight:normal; font-style:normal; font-display:swap; }
+@font-face{ font-family:'Organo';                   src:url('Organo.ttf')                   format('truetype'); font-weight:normal; font-style:normal; font-display:swap; }
+@font-face{ font-family:'Satoshi';                  src:url('fonts/Satoshi-Black.ttf')      format('truetype'); font-weight:900;    font-style:normal; font-display:swap; }
+.satoshi-title{ font-family:'Satoshi', var(--font-sans); }
 
-
-.progress-bar {
-    background: #e9ecef;
-    height: 8px;
-    border-radius: 50px;
-    margin: 2rem 0;
-    border: 0.5px solid #ffffff;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-}
-
-        .progress-fill {
-            background: linear-gradient(90deg, #7c90e8, #7b589e);
-            height: 100%;
-            border-radius: 50px;
-            width: 0%;
-            transition: width 0.3s ease;
-        }
-
-        .section {
-            display: none;
-            animation: fadeIn 0.5s ease-in;
-        }
-
-        .section.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-            color: #2c3e50;
-        }
-
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 0.75rem;
-            border: 2px solid #e9ecef;
-            border-radius: 6px;
-            font-size: 1rem;
-            transition: border-color 0.3s ease;
-        }
-
-        .form-group input:focus, .form-group select:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        .item-container {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            border-left: 4px solid #e4e6e8;
-            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-        }
-
-        .item-question {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            color: #44484d;
-            line-height: 1.5;
-        }
-
-        .vas-container {
-            position: relative;
-            margin-top: 1rem ;
-        }
-
-        .vas-slider {
-    width: 100%;
-    height: 8px;
-    border-radius: 4px;
-    background: linear-gradient(to right, 
-        #7c90e8 var(--slider-progress, 0%), 
-        #e9ecef var(--slider-progress, 0%));
-    outline: none;
-    -webkit-appearance: none;
-    appearance: none;
-    position: relative;
-}
-
-.vas-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: linear-gradient(90deg, #7c90e8, #7b589e);
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
-    transition: all 0.3s ease;
-    position: relative;
-    z-index: 1;
-}
-
-        .vas-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.5);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-        }
-
-        .vas-slider::-moz-range-thumb {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: #667eea;
-            cursor: pointer;
-            border: none;
-            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
-        }
-
-        .vas-labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.85rem;
-    color: #6c757d;
-    margin-top: 0.5rem;
-}
-.vas-label.right {
-    text-align: right;
-}
-.vas-value {
-    font-weight: bold;
-    font-size: 1.1rem;
-    text-align: center;
-    width: 50px;
-    height: 50px;
-    line-height: 50px;
-    border-radius: 50%;
-    border: 1px solid #dee2e6;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    margin: 0 auto;
-    color: #dee2e6;         
-    background-color: white;
-    transition: all 0.3s ease;
-}
-
-.vas-value.active {
-    background-color: #abdbb9; 
-    color: white;
-    border-color: #90c49c;
-}
-.vas-value.saved {
-    background: #abdbb9;
-    color: #ffffff;
-    border-color: #90c49c;
-}
-.vas-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 0.5rem;
-}
-
-        .navigation {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid #e9ecef;
-        }
-
-        .nav-btn {
-            background: #667eea;
-            color: white;
-            border: none;
-            padding: 0.75rem 2rem;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-        @font-face {
-    font-family: 'Euclid Circular B Bold';
-    src: url('Euclid Circular B Bold.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Euclid Circular B Medium';
-    src: url('Euclid Circular B Medium.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-
-
-
-@font-face {
-    font-family: 'Organo';
-    src: url('Organo.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-
-        .nav-btn:hover:not(:disabled) {
-            background: #5a6fd8;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-        }
-
-        .nav-btn:disabled {
-            background: #6c757d;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .nav-btn.secondary {
-            background: transparent;
-            color: #667eea;
-            border: 2px solid #667eea;
-        }
-
-        .nav-btn.secondary:hover:not(:disabled) {
-            background: #667eea;
-            color: white;
-        }
-
-        .completion-section {
-            text-align: center;
-            padding: 3rem 2rem;
-        }
-
-        .completion-section h2 {
-            color: #6eb798;
-            margin-bottom: 1rem;
-            font-size: 2rem;
-        }
-
-        .completion-section p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            color: #6c757d;
-        }
-
-        .download-btn {
-            background: linear-gradient(135deg, #acc8b9, #28ab74);
-            color: white;
-            border: none;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 1.2rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .download-btn:hover {
-            background: linear-gradient(135deg, #687b71, #1b724e);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(40, 167, 69, 0.3);
-        }
-
-        .required-indicator {
-            color: #dc3545;
-            margin-left: 4px;
-        }
-
-        .error-message {
-            color: #dc3545;
-            font-size: 0.9rem;
-            margin-top: 0.25rem;
-            display: none;
-        }
-        @font-face {
-    font-family: 'Satoshi';
-    src: url('fonts/Satoshi-Black.ttf') format('truetype');
-    font-weight: 900;
-    font-style: normal;
-}
-        @media (max-width: 768px) {
-            .container {
-                margin: 0;
-                box-shadow: none;
-            }
-            
-            .header {
-                padding: 1.5rem;
-            }
-            
-            .header h1 {
-                font-size: 2rem;
-            }
-            
-            .content {
-                padding: 1rem;
-            }
-            
-            .version-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .version-btn {
-                min-width: 100%;
-            }
-        }
-
-/* Styles pour l'affichage des résultats */
-.results-display {
-    margin: 2rem 0;
+/* ============================================================
+   2. COQUE
+   ============================================================ */
+.container{
+    max-width: 1020px;
+    margin: clamp(1rem, 5vw, 3.25rem) auto;
+    background: var(--paper-00);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: var(--r-xl);
+    box-shadow: var(--sh-3), var(--inner-lip);
     padding: 0;
 }
 
-.results-section {
-    margin-bottom: 2.5rem;
-}
+.content{ padding: 0 var(--pad-x) clamp(1.5rem, 4vw, 2.5rem); }
 
-.results-section h3 {
-    text-align: center;
-    color: #2c3e50;
-    font-size: 1.4rem;
-    margin-bottom: 1.5rem;
-    font-weight: 600;
-}
-
-.results-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0.8rem;
-    margin-bottom: 1rem;
-}
-
-.result-card {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.9));
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 15px;
-    padding: 1rem;
-    text-align: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* ============================================================
+   3. EN-TÊTE VOLUMÉTRIQUE
+   ============================================================ */
+.header{
     position: relative;
+    isolation: isolate;
+    border-radius: calc(var(--r-xl) - 1px) calc(var(--r-xl) - 1px) 0 0;
     overflow: hidden;
+    text-align: center;
+    padding: clamp(2.4rem, 7vw, 3.6rem) clamp(1rem, 4vw, 2rem) clamp(8rem, 26vw, 13rem);
+    /* repli si le canvas WebGL ne démarre pas */
+    background:
+        radial-gradient(16% 30% at 3% 46%, rgba(246,183,120,.85) 0%, transparent 72%),
+        radial-gradient(11% 20% at 16% 16%, rgba(240,130,130,.80) 0%, transparent 72%),
+        radial-gradient(9% 17% at 40% 86%, rgba(197,160,232,.80) 0%, transparent 72%),
+        radial-gradient(9% 16% at 62% 92%, rgba(140,205,200,.80) 0%, transparent 72%),
+        radial-gradient(10% 18% at 78% 20%, rgba(168,168,228,.80) 0%, transparent 72%),
+        radial-gradient(16% 30% at 97% 44%, rgba(150,210,180,.85) 0%, transparent 72%),
+        #FFFFFE;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+}
+.header-canvas{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    z-index:-2;
+    display:block;
+    opacity:0;
+    transition: opacity 1.2s var(--ease);
+}
+.header-canvas.is-live{ opacity:1; }
+
+.header::after{
+    content:"";
+    position:absolute; inset:0; z-index:-1;
+    pointer-events:none;
+    background: linear-gradient(180deg, rgba(255,253,251,.40) 0%, rgba(255,253,251,.10) 14%, transparent 26%);
 }
 
-.result-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+.header-inner{ position:relative; z-index:1; }
+
+.header-eyebrow{
+    display:inline-block;
+    padding: .3rem 1.5rem;
+    margin-bottom:.7rem;
+    border-radius: var(--r-pill);
+    border:1px solid rgba(255,255,255,.75);
+    background: linear-gradient(135deg, rgba(84,135,214,.82), rgba(180,115,210,.78));
+    box-shadow: 0 6px 18px rgba(84,135,214,.24), var(--inner-lip);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+.header-eyebrow span{
+    font-family:'Satoshi', var(--font-sans);
+    font-weight:900;
+    font-size: clamp(.78rem, 2.5vw, .95rem);
+    letter-spacing:.16em;
+    text-transform: uppercase;
+    color:#fff;
+}
+.header-title{
+    display:block;
+    font-family: var(--font-display);
+    font-weight:900;
+    font-size: clamp(2.4rem, 10vw, 3.9rem);
+    line-height:.98;
+    letter-spacing:.03em;
+    color: var(--ink-03);
+    margin:.1rem 0 .7rem;
+    text-shadow: 0 1px 0 rgba(255,255,255,.6), 0 0 22px rgba(248,241,231,.85), 0 0 44px rgba(248,241,231,.6);
+}
+.header-sub{
+    display:block;
+    font-family: var(--font-subtitle);
+    font-size: clamp(.88rem, 2.5vw, 1.02rem);
+    line-height:1.45;
+    color: var(--ink-01);
+    max-width: 34ch;
+    margin:0 auto;
+    text-wrap: balance;
+    text-shadow: 0 1px 3px rgba(255,255,255,.95), 0 0 14px rgba(248,241,231,.9);
 }
 
-.result-card::before {
-    content: '';
-    position: absolute;
+.header-meta{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:.4rem;
+    margin-top:1.35rem;
+}
+.header-meta li{
+    font-size:.78rem;
+    font-weight:600;
+    letter-spacing:.02em;
+    color: var(--grey-04);
+    background: rgba(255,255,255,.80);
+    border:1px solid rgba(255,255,255,.92);
+    border-radius: var(--r-pill);
+    padding:.34rem .85rem;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 2px 8px rgba(38,36,31,.07);
+}
+.header-meta b{
+    font-family:'Satoshi', var(--font-sans);
+    font-weight:900;
+    color: var(--ink-03);
+    margin-right:.15rem;
+}
+
+
+/* ============================================================
+   4. PROGRESSION (collante)
+   ============================================================ */
+.progress-shell{
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    border-radius: 15px 15px 0 0;
+    z-index: 30;
+    margin: 0 calc(var(--pad-x) * -1) 1rem;
+    padding: 1rem var(--pad-x);
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    border-top: 1px solid var(--paper-02);
+    border-bottom: 1px solid var(--paper-02);
+}
+.progress-bar{
+    background: var(--paper-02);
+    height: 6px;
+    border-radius: var(--r-pill);
+    overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(38,36,31,.07);
+}
+.progress-fill{
+    height:100%; width:0%;
+    border-radius: var(--r-pill);
+    background: linear-gradient(90deg, var(--accent-soft-a), var(--accent-soft-b));
+    transition: width .5s var(--ease);
 }
 
-/* Couleurs pour les dimensions 5D */
-.result-card.obn::before { background: linear-gradient(90deg, #ff9a9e, #fecfef); }
-.result-card.vir::before { background: linear-gradient(90deg, #a8edea, #fed6e3); }
-.result-card.vrs::before { background: linear-gradient(90deg, #ffecd2, #fcb69f); }
-.result-card.aua::before { background: linear-gradient(90deg, #d299c2, #fef9d7); }
-.result-card.aed::before { background: linear-gradient(90deg, #89f7fe, #66a6ff); }
+/* ============================================================
+   5. SECTIONS
+   ============================================================ */
+.section{ display:none; }
+.section.active{ display:block; animation: riseIn .5s var(--ease) both; }
+@keyframes riseIn{ from{ opacity:0; transform: translateY(16px); } to{ opacity:1; transform:none; } }
 
-/* Couleurs pour les subscales 11D */
-.result-card.anxiety::before { background: linear-gradient(90deg, #ff6b6b, #ee5a24); }
-.result-card.control::before { background: linear-gradient(90deg, #4834d4, #9ea0dc); }
-.result-card.outbody::before { background: linear-gradient(90deg, #95eeee, #54a0ff); }
-.result-card.synesthesia::before { background: linear-gradient(90deg, #f7c0f0, #f368e0); }
-.result-card.elementary::before { background: linear-gradient(90deg, #feca57, #ff9ff3); }
-.result-card.complex::before { background: linear-gradient(90deg, #48dbfb, #0abde3); }
-.result-card.unity::before { background: linear-gradient(90deg, #068765, #55efc4); }
-.result-card.spiritual::before { background: linear-gradient(90deg, #ffeaa7, #bb3b1f); }
-.result-card.insight::before { background: linear-gradient(90deg, #74b9ff, #0984e3); }
-.result-card.bliss::before { background: linear-gradient(90deg, #fd79a8, #e84393); }
-.result-card.perception::before { background: linear-gradient(90deg, #85e2ad, #6c5ce7); }
+.panel{
+    position:relative;
+    background: var(--paper-00);
+    border: 1px solid var(--paper-02);
+    border-radius: var(--r-lg);
+    box-shadow: var(--sh-1), var(--inner-lip);
+    padding: clamp(1.25rem, 4vw, 2.4rem);
+    overflow:hidden;
+}
 
-.result-card-title {
+.intro{ margin-bottom: 1.5rem; }
+.intro-grid{
+    display:grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items:start;
+}
+.intro-side{
+    position: sticky;
+    top: 5.5rem;
+    padding-left: clamp(1.25rem, 3vw, 2rem);
+    border-left: 1px solid var(--paper-02);
+}
+.intro-side .intro-cite{ margin-top:0; padding-top:0; border-top:none; }
+.intro-side .intro-note{ margin: 1.75rem 0 0; }
+@media (max-width: 860px){
+    .intro-grid{ grid-template-columns: 1fr; gap:0; }
+    .intro-side{
+        position:static;
+        padding-left:0;
+        border-left:none;
+        margin-top: 2.75rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--paper-02);
+    }
+}
+.intro .panel{ color: var(--grey-04); }
+.intro p{ margin-bottom: 1rem; }
+.intro p:last-child{ margin-bottom:0; }
+.intro strong{ color: var(--ink-02); font-weight:700; }
+.intro em{ color: var(--ink-01); }
+.intro a{
+    color: var(--ink-02);
+    text-decoration:none;
+    background-image: linear-gradient(90deg, var(--accent-b), var(--accent-a));
+    background-size:100% 1.5px;
+    background-repeat:no-repeat;
+    background-position: 0 100%;
+    padding-bottom:1px;
+    transition: background-size .3s var(--ease), color .3s var(--ease);
+}
+.intro a:hover{ color: var(--accent-b); }
+
+.intro-note{
+    position:relative;
+    background: var(--paper-01);
+    border-radius: var(--r-md);
+    padding: 1.05rem 1.25rem 1.05rem 1.5rem;
+    margin: 1.4rem 0;
+    box-shadow: var(--inner-lip);
+    overflow:hidden;
+}
+.intro-note::before{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0; width:4px;
+    background: linear-gradient(180deg, var(--accent-a), var(--accent-b));
+}
+.intro-lead{
+    position:relative;
+    font-weight:600;
+    text-align:center;
+    text-wrap: balance;
+    border-radius: var(--r-md);
+    padding: 1.25rem 1.6rem;
+    margin: 1.75rem 0 0;
+    background: var(--ink-02);
+    color: var(--paper-01);
+    box-shadow: var(--sh-2);
+}
+.intro-cite{
+    font-family: var(--font-serif);
+    margin-top: 1.6rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--paper-02);
+    font-size: .95rem;
+    line-height: 1.62;
+    color: var(--grey-04);
+}
+.intro-cite strong{ font-weight:500; color: var(--ink-02); }
+.intro-cite em{ font-style: italic; }
+.intro-cite p{ margin-bottom: .9rem; }
+.intro-cite p:last-child{ margin-bottom:0; }
+
+.version-selector{ text-align:center; }
+.version-selector h2{
+    font-family:'Satoshi', var(--font-sans);
+    font-weight:900;
+    font-size: clamp(1.2rem, 3.8vw, 1.6rem);
+    letter-spacing:-.015em;
+    color: var(--ink-03);
+    margin-bottom: 1.6rem;
+}
+.version-buttons{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+}
+
+/* ============================================================
+   6. BOUTONS
+   ============================================================ */
+.version-btn, .pdf-btn, .nav-btn, .download-btn{
+    font-family: var(--font-sans);
     font-size: 1rem;
     font-weight: 600;
-    color: #2c3e50;
-    margin-bottom: 0.8rem;
-    line-height: 1.3;
+    cursor: pointer;
+    border-radius: var(--r-pill);
+    transition: transform .3s var(--spring), box-shadow .3s var(--ease),
+                background-color .3s var(--ease), color .3s var(--ease),
+                border-color .3s var(--ease);
+}
+.version-btn:active, .pdf-btn:active, .nav-btn:active, .download-btn:active{ transform: translateY(0) scale(.98); }
+
+.version-btn{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    padding: 1.4rem 1.5rem 1.5rem;
+    line-height:1.35;
+    text-align:left;
+    border-radius: var(--r-lg);
+    color: var(--ink-02);
+    background: var(--paper-00);
+    border: 1.5px solid var(--paper-02);
+    box-shadow: var(--sh-1), var(--inner-lip);
+}
+.version-btn .vb-num{
+    display:block;
+    font-family:'Satoshi', var(--font-sans);
+    font-weight:900;
+    font-size: clamp(2rem, 5vw, 2.7rem);
+    line-height:1;
+    letter-spacing:-.03em;
+    color: var(--ink-03);
+    transition: color .3s var(--ease);
+}
+.version-btn .vb-name{
+    display:block;
+    margin-top:.35rem;
+    font-size:1.02rem;
+    font-weight:700;
+    letter-spacing:.01em;
+}
+.version-btn small{
+    display:block;
+    margin-top:.4rem;
+    font-weight:500;
+    font-size:.82rem;
+    line-height:1.45;
+    color: var(--grey-03);
+    transition: color .3s var(--ease);
+}
+.version-btn::before{
+    content:"";
+    position:absolute; inset:-40%;
+    z-index:-1;
+    opacity:0;
+    filter: blur(26px) saturate(125%);
+    background:
+        radial-gradient(circle at 18% 24%, var(--sp-apricot) 0%, transparent 40%),
+        radial-gradient(circle at 46% 44%, var(--sp-rose) 0%, transparent 40%),
+        radial-gradient(circle at 74% 22%, var(--sp-lilac) 0%, transparent 40%),
+        radial-gradient(circle at 26% 82%, var(--sp-teal) 0%, transparent 40%),
+        radial-gradient(circle at 62% 70%, var(--sp-amber) 0%, transparent 40%),
+        radial-gradient(circle at 90% 82%, var(--sp-slate) 0%, transparent 40%);
+    background: linear-gradient(135deg, #E9F0FA 0%, #F1ECFB 55%, #FBF0F6 100%);
+    filter: none;
+    transition: opacity .35s var(--ease);
+}
+.version-btn:hover::after, .version-btn:focus-visible::after,
+.version-btn.active::after, .version-btn:has(.active)::after{ opacity:1; }
+
+.version-btn:hover .vb-num, .version-btn:focus-visible .vb-num,
+.version-btn.active .vb-num, .version-btn:has(.active) .vb-num{ color: var(--accent-b); }
+
+.version-btn:hover, .version-btn:focus-visible,
+.version-btn.active, .version-btn:has(.active){
+    color: var(--ink-03);
+    border-color: var(--accent-soft-b);
+    transform: translateY(-4px);
+    box-shadow: var(--sh-2);
+}
+.version-btn:hover::before, .version-btn:focus-visible::before,
+.version-btn.active::before, .version-btn:has(.active)::before{ opacity:1; }
+.version-btn:hover small, .version-btn:focus-visible small,
+.version-btn.active small, .version-btn:has(.active) small{ color: var(--grey-04); }
+.version-btn > span{ position:relative; z-index:1; }
+
+@keyframes blobWiggle{
+    0%   { background-position:   0%   0%; }
+    25%  { background-position:  50%  50%; }
+    50%  { background-position: 100%   0%; }
+    75%  { background-position:  50% 100%; }
+    100% { background-position:   0%   0%; }
 }
 
-.result-card-value {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #2c3e50;
-    margin-bottom: 0.3rem;
+.pdf-btn{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    display:inline-block;
+    text-decoration:none;
+    padding:.8rem 1.75rem;
+    color: var(--coral);
+    background: var(--paper-00);
+    border:1.5px solid var(--coral-wash);
+    box-shadow: var(--sh-1);
+}
+.pdf-btn::before{
+    content:"";
+    position:absolute; inset:-40%; z-index:-1; opacity:0;
+    filter: blur(22px);
+    background:
+        radial-gradient(circle at 28% 32%, var(--coral-wash) 0%, transparent 40%),
+        radial-gradient(circle at 62% 26%, var(--coral) 0%, transparent 40%),
+        radial-gradient(circle at 42% 74%, var(--coral) 0%, transparent 40%),
+        radial-gradient(circle at 86% 76%, var(--coral-wash) 0%, transparent 40%);
+    background-size: 190% 190%;
+    animation: blobWiggle 15s ease-in-out infinite;
+    transition: opacity .35s var(--ease);
+}
+.pdf-btn:hover, .pdf-btn:focus-visible{
+    color:#fff;
+    border-color: rgba(255,255,255,.85);
+    transform: translateY(-3px);
+    box-shadow: var(--sh-2);
+}
+.pdf-btn:hover::before, .pdf-btn:focus-visible::before{ opacity:1; }
+.pdf-btn > span{ position:relative; z-index:1; }
+
+/* ============================================================
+   7. FORMULAIRE
+   ============================================================ */
+.section-title{
+    font-family:'Satoshi', var(--font-sans);
+    font-weight:900;
+    font-size: clamp(1.2rem, 3.8vw, 1.6rem);
+    letter-spacing:-.015em;
+    color: var(--ink-03);
+    margin-bottom: 1.6rem;
+}
+.form-group{ margin-bottom: 1.35rem; }
+.form-group label{
+    display:block;
+    margin-bottom:.45rem;
+    font-weight:600;
+    font-size:.9rem;
+    letter-spacing:.01em;
+    color: var(--grey-04);
+}
+.form-group input, .form-group select{
+    width:100%;
+    padding:.85rem 1rem;
+    font-family: var(--font-sans);
+    font-size:1rem;
+    color: var(--ink-02);
+    background: var(--paper-01);
+    border:1.5px solid var(--paper-02);
+    border-radius: var(--r-sm);
+    transition: border-color .25s var(--ease), box-shadow .25s var(--ease), background-color .25s var(--ease);
+    appearance:none; -webkit-appearance:none;
+}
+.form-group select{
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath fill='none' stroke='%238E8B85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M1 1l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position: right 1rem center;
+    padding-right:2.6rem;
+}
+.form-group input:hover, .form-group select:hover{ border-color: var(--paper-03); }
+.form-group input:focus, .form-group select:focus{
+    outline:none;
+    background: var(--paper-00);
+    border-color: var(--accent-a);
+    box-shadow: var(--ring);
+}
+.required-indicator{ color: var(--coral); margin-left:3px; }
+.error-message{ color: var(--coral); font-size:.85rem; margin-top:.4rem; display:none; }
+
+/* ============================================================
+   8. ITEMS + VAS
+   ============================================================ */
+.info-callout{
+    display:flex;
+    gap:.9rem;
+    align-items:flex-start;
+    background: var(--paper-01);
+    border-radius: var(--r-md);
+    padding:1.05rem 1.25rem;
+    margin-bottom:1.8rem;
+    font-size:.9rem;
+    line-height:1.55;
+    color: var(--grey-04);
+    box-shadow: var(--inner-lip);
+    position:relative;
+    overflow:hidden;
+}
+.info-callout::before{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0; width:4px;
+    background: linear-gradient(180deg, var(--accent-a), var(--accent-b));
+}
+.info-callout .info-icon{ font-size:1.05rem; line-height:1.4; }
+.info-callout strong{ color: var(--ink-02); }
+.info-callout .tag-ok{ color:#3f8f63; }
+
+.item-container{
+    position:relative;
+    overflow:hidden;
+    background: var(--paper-00);
+    border:1px solid var(--paper-02);
+    border-radius: var(--r-md);
+    padding: 1.5rem 1.6rem 1.3rem;
+    margin-bottom: 1.1rem;
+    box-shadow: var(--sh-1), var(--inner-lip);
+    transition: box-shadow .35s var(--ease), border-color .35s var(--ease), background .5s var(--ease);
+    animation: itemIn .5s var(--ease) both;
+}
+.item-container:nth-child(1){ animation-delay:.02s; }
+.item-container:nth-child(2){ animation-delay:.07s; }
+.item-container:nth-child(3){ animation-delay:.12s; }
+.item-container:nth-child(4){ animation-delay:.17s; }
+.item-container:nth-child(5){ animation-delay:.22s; }
+@keyframes itemIn{ from{ opacity:0; transform: translateY(14px) scale(.99); } to{ opacity:1; transform:none; } }
+
+.item-container::before{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0; width:4px;
+    background: var(--paper-02);
+    transition: background .4s var(--ease);
+}
+.item-container:hover{ box-shadow: var(--sh-2), var(--inner-lip); border-color: var(--paper-03); }
+.item-container:has(.vas-value.saved){ border-color: #dbe8df; }
+.item-container:has(.vas-value.saved)::before{ background: linear-gradient(180deg, #abdbb9, #57b183); }
+
+.item-question{
+    font-family: var(--font-serif);
+
+    font-size:1.24rem;
+    line-height:1.46;
+    letter-spacing:.002em;
+    color: var(--ink-03);
+    margin-bottom:1.5rem;
+    text-wrap: pretty;
 }
 
-.result-card-subtitle {
-    font-size: 0.85rem;
-    color: #6c757d;
-    font-style: italic;
+.vas-container{ position:relative; padding-bottom:.35rem; }
+
+.vas-slider{
+    width:100%;
+    height:10px;
+    border-radius: var(--r-pill);
+    background-color: var(--paper-02);
+    background-image: linear-gradient(90deg, var(--accent-soft-a), var(--accent-soft-b));
+    background-size: var(--slider-progress, 0%) 100%;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 1px 2px rgba(38,36,31,.10);
+    outline:none;
+    -webkit-appearance:none; appearance:none;
+    cursor:pointer;
+    display:block;
+    position:relative;
+    z-index:1;            /* le pouce masque la graduation qu'il recouvre */
+    transition: background-size .12s linear;
+}
+
+.vas-container::after{
+    content:"";
+    position:absolute;
+    left:13px; right:13px; top:15px;
+    height:5px;
+    z-index:0;
+    pointer-events:none;
+    background-image: repeating-linear-gradient(to right, rgba(38,36,31,.18) 0 1px, transparent 1px 10%);
+}
+
+.vas-slider::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:26px; height:26px;
+    border-radius:50%;
+    cursor:pointer;
+    background:
+        radial-gradient(circle at 34% 28%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 22%, transparent 46%),
+        radial-gradient(circle at 68% 78%, rgba(38,36,31,.30) 0%, transparent 52%),
+        linear-gradient(150deg, var(--accent-a), var(--accent-b));
+    border:2.5px solid #fff;
+    box-shadow: 0 3px 10px rgba(84,135,214,.42), 0 1px 2px rgba(38,36,31,.18);
+    transition: transform .25s var(--spring), box-shadow .25s var(--ease);
+}
+.vas-slider::-moz-range-thumb{
+    width:26px; height:26px;
+    border-radius:50%;
+    cursor:pointer;
+    background:
+        radial-gradient(circle at 34% 28%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 22%, transparent 46%),
+        linear-gradient(150deg, var(--accent-a), var(--accent-b));
+    border:2.5px solid #fff;
+    box-shadow: 0 3px 10px rgba(84,135,214,.42);
+}
+.vas-slider:hover::-webkit-slider-thumb{ transform: scale(1.2); box-shadow: 0 6px 18px rgba(84,135,214,.5); }
+.vas-slider:active::-webkit-slider-thumb{ transform: scale(1.08); }
+.vas-slider:focus-visible{ box-shadow: var(--ring); }
+.vas-container:not(:has(.vas-value.saved)) .vas-slider::-webkit-slider-thumb{
+    background:
+        radial-gradient(circle at 34% 28%, #fff 0%, rgba(255,255,255,.4) 26%, transparent 50%),
+        linear-gradient(150deg, var(--paper-02), var(--grey-01));
+    border:2px solid #fff;
+    box-shadow: 0 2px 8px rgba(38,36,31,.16);
+}
+.vas-container:not(:has(.vas-value.saved)) .vas-slider::-moz-range-thumb{
+    background: linear-gradient(150deg, var(--paper-02), var(--grey-01));
+    border:2px solid #fff;
+}
+
+.vas-row{
+    display:grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items:center;
+    gap:.9rem;
+    margin-top:1.25rem;
+}
+.vas-label{ font-size:.8rem; line-height:1.35; color: var(--grey-03); }
+.vas-label strong{ color: var(--grey-04); font-weight:700; }
+.vas-label.right{ text-align:right; }
+
+.vas-value{
+    width:52px; height:52px;
+    display:grid; place-items:center;
+    font-weight:700;
+    font-size:1.05rem;
+    font-variant-numeric: tabular-nums;
+    border-radius:50%;
+    border:1.5px solid var(--paper-02);
+    background: var(--paper-00);
+    color: var(--grey-02);
+    box-shadow: var(--sh-1), var(--inner-lip);
+    transition: transform .3s var(--spring), background .35s var(--ease),
+                color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+}
+.vas-value.saved{
+    color:#fff;
+    border-color: rgba(255,255,255,.85);
+    background: linear-gradient(150deg, #abdbb9, #57b183);
+    box-shadow: 0 4px 14px rgba(87,177,131,.32);
+}
+.vas-value.active{ transform: scale(1.12); }
+
+/* ============================================================
+   9. NAVIGATION
+   ============================================================ */
+.navigation{
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:.75rem;
+    margin: 1.85rem calc(var(--pad-x) * -1) 0;
+    padding: 1rem var(--pad-x);
+    background: rgba(255,255,255,.9);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    border-top:1px solid var(--paper-02);
+}
+.nav-btn{
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+    border:none;
+    padding:.8rem 1.85rem;
+    background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+    box-shadow: 0 5px 16px rgba(120,120,210,.32), var(--inner-lip);
+}
+.nav-btn::after{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, var(--accent-b), var(--accent-a));
+    opacity:0;
+    transition: opacity .35s var(--ease);
+}
+.nav-btn > *{ position:relative; z-index:1; }
+.nav-btn:hover:not(:disabled){ transform: translateY(-3px); box-shadow: 0 10px 26px rgba(120,120,210,.4); }
+.nav-btn:hover:not(:disabled)::after{ opacity:1; }
+.nav-btn:disabled{
+    background: var(--paper-02);
+    color: var(--grey-02);
+    cursor:not-allowed;
+    transform:none;
+    box-shadow:none;
+}
+.nav-btn:disabled::after{ display:none; }
+.nav-btn.secondary{
+    background: transparent;
+    color: var(--ink-02);
+    border:1.5px solid var(--paper-03);
+    box-shadow:none;
+}
+.nav-btn.secondary::after{ display:none; }
+.nav-btn.secondary:hover:not(:disabled){
+    background: var(--paper-01);
+    border-color: var(--accent-b);
+    color: var(--accent-b);
+    transform: translateY(-3px);
+}
+#itemsProgress{
+    font-size:.85rem;
+    font-weight:700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing:.04em;
+    color: var(--grey-04);
+    background: var(--paper-01);
+    border:1px solid var(--paper-02);
+    border-radius: var(--r-pill);
+    padding:.42rem .95rem;
+    white-space:nowrap;
+}
+
+/* ============================================================
+   10. RÉSULTATS
+   ============================================================ */
+.completion-section{ text-align:center; padding: .5rem 0 2rem; }
+.completion-section h2{
+    font-family:'Satoshi', var(--font-sans);
+    font-weight:900;
+    font-size: clamp(1.5rem, 5.5vw, 2.2rem);
+    letter-spacing:-.02em;
+    margin-bottom:.6rem;
+    color: var(--ink-03);
+}
+.completion-section > p{
+    font-size:1rem;
+    color: var(--grey-03);
+    max-width: 46ch;
+    margin: 0 auto 1.9rem;
+    text-wrap: balance;
+}
+
+.chart-card{
+    position:relative;
+    isolation:isolate;
+    max-width: 540px;
+    margin: 0 auto 2.2rem;
+    padding: clamp(1rem, 4vw, 1.9rem);
+    background: rgba(255,255,255,.93);
+    border:1px solid var(--paper-02);
+    border-radius: var(--r-lg);
+    box-shadow: var(--sh-2), var(--inner-lip);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow:hidden;
+}
+.chart-card::before{
+    content:"";
+    position:absolute; inset:-25%; z-index:-1;
+    filter: blur(48px);
+    opacity:.22;
+    background:
+        radial-gradient(circle at 24% 22%, var(--sp-lilac) 0%, transparent 46%),
+        radial-gradient(circle at 78% 26%, var(--sp-apricot) 0%, transparent 46%),
+        radial-gradient(circle at 60% 84%, var(--sp-teal) 0%, transparent 46%);
+    background-size: 170% 170%;
+    animation: blobWiggle 26s ease-in-out infinite;
+}
+.chart-card canvas{ position:relative; z-index:1; }
+
+.results-display{ margin: 0 0 2rem; text-align:left; }
+.results-section{ margin-bottom: 2.2rem; }
+.results-section h3{
+    text-align:center;
+    font-family:'Satoshi', var(--font-sans);
+    font-weight:900;
+    font-size:1.02rem;
+    letter-spacing:.06em;
+    text-transform: uppercase;
+    color: var(--grey-03);
+    margin-bottom:1.25rem;
+}
+.results-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 182px));
+    justify-content:center;
+    gap:.8rem;
+}
+
+.result-card{
+    --hue: var(--ink-01);
+    position:relative;
+    overflow:hidden;
+    background: var(--paper-00);
+    border: 1px solid var(--paper-02);
+    border-radius: var(--r-md);
+    padding: 1.05rem 1rem 1.1rem;
+    text-align:center;
+    box-shadow: var(--sh-1), var(--inner-lip);
+    transition: transform .35s var(--spring), box-shadow .35s var(--ease);
+}
+.result-card:hover{ transform: translateY(-4px); box-shadow: var(--sh-2), var(--inner-lip); }
+.result-card-title{
+    font-size:.82rem;
+    font-weight:600;
+    line-height:1.3;
+    color: var(--grey-04);
+    margin-bottom:.45rem;
+    min-height:2.7em;
+    display:flex; align-items:center; justify-content:center;
+    text-wrap: balance;
+}
+.result-card-value{
+    font-family:'Satoshi', var(--font-sans);
+    font-size:2rem;
+    font-weight:900;
+    font-variant-numeric: tabular-nums;
+    letter-spacing:-.03em;
+    line-height:1;
+    color: var(--ink-03);
+}
+.result-card-bar{
+    height:10px;
+    margin:.7rem 0 .55rem;
+    border-radius: var(--r-pill);
+    background: var(--paper-02);
+    overflow:hidden;
+}
+.result-card-bar i{
+    display:block;
+    height:100%;
+    width: var(--score, 0%);
+    border-radius: var(--r-pill);
+    background: var(--hue);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
+    animation: barGrow .9s var(--spring) both;
+    transition: background .4s var(--ease);
+}
+.result-card:hover .result-card-bar i{
+    background: linear-gradient(90deg, var(--accent-soft-a), var(--accent-soft-b));
+}
+@keyframes barGrow{ from{ width:0; } }
+.result-card-subtitle{
+    font-size:.68rem;
+    font-weight:600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color: var(--grey-02);
+    min-height:1em;
 }
 
 
+.download-btn{
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+    border:none;
+    padding:1rem 2.1rem;
+    font-size:1.05rem;
+    display:inline-flex;
+    align-items:center;
+    gap:.6rem;
+    background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+    box-shadow: 0 8px 22px rgba(120,120,210,.30), var(--inner-lip);
+}
+.download-btn:hover{ transform: translateY(-3px); box-shadow: 0 14px 32px rgba(120,120,210,.40); }
 
+/* ============================================================
+   11. PIED DE PAGE
+   ============================================================ */
+.site-footer{
+    max-width:1020px;
+    margin: 0 auto clamp(2rem, 6vw, 4rem);
+    padding: 1.5rem var(--pad-x) 0;
+    font-size:.8rem;
+    line-height:1.7;
+    color: var(--grey-03);
+    text-align:center;
+}
+.footer-rule{
+    width:100%;
+    max-width:110px;
+    height:1px;
+    margin:0 auto 1.25rem;
+    border-radius: var(--r-pill);
+    background: var(--paper-03);
+}
 
-        
+/* ============================================================
+   12. RESPONSIVE + PRÉFÉRENCES
+   ============================================================ */
+@media (max-width: 768px){
+    .container{ margin:0; border-radius:0; border:none; padding:0; box-shadow:none; }
+    .header{ border-radius: 0; }
+    .item-container{ padding: 1.3rem 1.15rem 1.1rem; }
+}
+@media (max-width: 560px){
+    body{ font-size:.88rem; line-height:1.6; }
+    .header-title{ font-size: clamp(1.95rem, 8.6vw, 2.5rem); letter-spacing:.02em; }
+    .header-sub{ font-size:.84rem; }
+    .header-eyebrow{ padding:.26rem 1.25rem; }
+    .header-meta{ gap:.35rem; margin-top:1.1rem; }
+    .header-meta li{ font-size:.71rem; padding:.3rem .68rem; }
+    .header-eyebrow span{ font-size:.7rem; letter-spacing:.13em; }
+    .section-title, .version-selector h2{ font-size:1.12rem; }
+    .item-question{ font-size:1.12rem; line-height:1.45; margin-bottom:1.3rem; }
+    .info-callout, .intro-lead{ font-size:.86rem; }
+    .intro-cite{ font-size:.88rem; }
+    .form-group label{ font-size:.86rem; }
+    .completion-section h2{ font-size:1.4rem; }
+    .completion-section > p{ font-size:.92rem; }
+    .result-card-value{ font-size:1.65rem; }
+    .result-card-title{ font-size:.78rem; }
+    .vas-label{ font-size:.76rem; }
+    .vas-value{ width:46px; height:46px; font-size:.95rem; }
+
+    .vas-row{
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "bubble bubble" "left right";
+        row-gap:.9rem;
+    }
+    .vas-value{ grid-area: bubble; margin:0 auto; }
+    .vas-label.left { grid-area: left; }
+    .vas-label.right{ grid-area: right; }
+    .navigation{ gap:.5rem; }
+    .nav-btn{ padding:.72rem 1.15rem; font-size:.92rem; }
+    #itemsProgress{ padding:.35rem .6rem; font-size:.78rem; }
+    .results-grid{ grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); }
+}
+
+.rv{
+    opacity:0;
+    transform: translateY(18px);
+    transition: opacity .75s var(--ease), transform .75s var(--ease);
+    will-change: opacity, transform;
+}
+.rv.is-in{ opacity:1; transform:none; }
+.results-grid .rv:nth-child(2){ transition-delay:.05s; }
+.results-grid .rv:nth-child(3){ transition-delay:.10s; }
+.results-grid .rv:nth-child(4){ transition-delay:.15s; }
+.results-grid .rv:nth-child(5){ transition-delay:.20s; }
+.results-grid .rv:nth-child(6){ transition-delay:.25s; }
+.results-grid .rv:nth-child(n+7){ transition-delay:.30s; }
+
+@media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+        animation-duration:.001ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.001ms !important;
+        scroll-behavior:auto !important;
+    }
+}
+
+@media print{
+    body::after, .progress-shell, .navigation, .download-btn, .pdf-btn, .header-canvas{ display:none !important; }
+    body{ background:#fff; }
+    .container{ box-shadow:none; border:none; margin:0; }
+}
+
     </style>
 </head>
 <body>
 
-
-    
     <div class="container">
         <div class="header">
-            <h1 style="margin-bottom: 0.5rem;">
-                <!-- Premier élément : "Questionnaire" avec cadre circulaire blanc -->
-                <div style="
-                    display: inline-block;
-                    background: rgba(255, 255, 255, 0.339);
-                    border: 4px solid white;
-                    border-radius: 50px;
-                    padding: 0.5rem 2rem;
-                    margin-top: 0.5rem;
-                    margin-bottom: 0.5rem;
-                    backdrop-filter: blur(10px);">
-                    <span style="
-                        color: white;
-                        font-size: 2rem;
-                        font-weight: 900;
-                        font-family: 'Satoshi', sans-serif;">
-                        Questionnaire
-                    </span>
-                </div>
-                
-                <!-- Deuxième élément : "5D-ASC" en gris foncé sans fond -->
-                <div style="margin-top: 0.3rem; margin-bottom: -1rem;">
-                    <span style="
-                        color: #343a40;
-                        font-size: 2.8rem;
-                        font-weight: 900;
-                        
-                        font-family: 'Euclid Circular B Bold', sans-serif;
-                        text-shadow: 1px 1px 3px rgba(255,255,255,0.8);">
-                        5D - ASC
-                    </span>
-                </div>
-            
-                <!-- Trois petits cercles décoratifs -->
-                <!-- <div style="
-                    display: flex;
-                    justify-content: center;
-                    gap: 1rem;
-                    margin: 0.8rem 0 0rem 0;">
-                    <span style="
-                        width: 10px;
-                        height: 10px;
-                        background: white;
-                        border: 1px solid #dee2e6;
-                        border-radius: 50%;
-                        display: inline-block;"></span>
-                    <span style="
-                        width: 10px;
-                        height: 10px;
-                        background: white;
-                        border: 1px solid #dee2e6;
-                        border-radius: 50%;
-                        display: inline-block;"></span>
-                    <span style="
-                        width: 10px;
-                        height: 10px;
-                        background: white;
-                        border: 1px solid #dee2e6;
-                        border-radius: 50%;
-                        display: inline-block;"></span>
-                </div> -->
-            
-                <span style="font-family: Euclid Circular B Medium; font-style: normal; font-size: 1.2rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">
-                    Échelle à 5 Dimensions pour États Altérés de Conscience <br>
-                </span>
-            </h1>
+            <canvas class="header-canvas" id="auroraCanvas" aria-hidden="true"></canvas>
+            <div class="header-inner">
+                <div class="header-eyebrow"><span>Questionnaire</span></div>
+                <h1>
+                    <span class="header-title">5D - ASC</span>
+                    <span class="header-sub">Échelle à 5 Dimensions pour États Altérés de Conscience</span>
+                </h1>
+                <ul class="header-meta">
+                    <li><b>94</b> items</li>
+                    <li>Version Française</li>
+                    <li>Open Source</li>
+                </ul>
+            </div>
         </div>
 
         <div class="content">
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressBar"></div>
+            <div class="progress-shell">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
             </div>
-            <div class="section active" style="margin-bottom: 2rem;">
-                <div style="
-                    background: #f8f9fa;
-                    border: 0.5px solid #ffffff;
-            border-radius: 50px 50px 50px 50px;
-            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-                    padding: 2rem;
-                    color: #2c3e50;
-                    font-size: 1rem;
-                    text-align: justify;
-                    line-height: 1.6;">
-                    
+
+            <!-- Introduction -->
+            <div class="section active intro">
+                <div class="panel intro-grid">
+                  <div class="intro-main">
                     <p>
                         Ce site vous propose la passation de l'<strong>échelle 5D-ASC</strong> (<em>Five-Dimensional Altered States of Consciousness</em>) ou de ses <strong>11 sous-échelles OAV</strong> (11D-ASC), dans leur <em>version française</em>.
                     </p>
-                    <p><br>
-                        La traduction, l’adaptation et la validation psychométrique de cette version ont été réalisées par E. Kervadec, P. Mathieu, B. Fauvel, L. Strika-Bruneau, A. Amirouche, A. Benyamina, B. Romeo, et R. Hacquet. 
+                    <p>
+                        La traduction, l’adaptation et la validation psychométrique de cette version ont été réalisées par E. Kervadec, P. Mathieu, B. Fauvel, L. Strika-Bruneau, A. Amirouche, P. Piolino, A. Benyamina, B. Romeo, et R. Hacquet.
                     </p>
-                    
-                    <p><br>
-                        <strong>Confidentialité :</strong> Aucune donnée n’est collectée, transmise ou stockée par ce site. Vos réponses ne quittent jamais votre appareil. Un fichier Excel est généré localement à la fin du questionnaire.
-                    </p>
-                    <p><br>
+
+                    <p>
                         <strong>Instructions :</strong> L’objectif de ce questionnaire est d’évaluer la modification de l’état de conscience lors de votre expérience – par rapport à votre état de conscience habituel. Pour cela, vous devez évaluer les différentes affirmations suivantes sur une échelle de 0 à 100 : 0 représentant une absence de modification de l’état de conscience par rapport à votre état de base (i.e.: <strong>Non</strong>, pas plus que d’habitude) et 100 représentant une modification majeure de l’état de conscience par rapport à votre état de base (i.e.: <strong>Oui</strong>, bien plus que d’habitude).
-                    </p><br>
-<p><strong>Veuillez utiliser toutes les graduations intermédiaires pour décrire votre expérience le plus précisément possible.</strong></p>
-                    
-                    <p><br>
-                        Pour citer le travail d’adaptation en français :<br><br>
-                        <strong>Kervadec et al.</strong>, (2026) <em>Psychometric Validation of the French Version of the Five-Dimensional Altered States of Consciousness Questionnaire (5D-ASC) and Associated 11 OAV Subscales.</em>
-                        <br><br>
+                    </p>
+
+                    <p class="intro-lead">Veuillez utiliser toutes les graduations intermédiaires pour décrire votre expérience le plus précisément possible.</p>
+                  </div>
+
+                  <aside class="intro-side">
+                    <div class="intro-cite">
                         <p>
-                            Pour citer les travaux originaux concernant le questionnaire : 
-                            <br><br>
-                            <strong>Dittrich et al.</strong>, (2010) <em>5D-ASC: Questionnaire for the Assessment of Altered States of Consciousness. A Short Introduction.</em> 
-                            Zurich, Switzerland: 
-                            <a href="https://www.google.com/url?..." target="_blank" rel="noopener noreferrer" style="color: #4b0082;">
-                            PSIN PLUS</a>.
-                            <br><br>
-                            <strong>Studerus et al.</strong>, (2010) <em>Psychometric evaluation of the altered states of consciousness rating scale (OAV).</em> 
-                            <a href="https://doi.org/10.1371/journal.pone.0012412" target="_blank" rel="noopener noreferrer" style="color: #4b0082;">
-                            PLoS ONE, 5(8): e12412
-                            </a>.
+                            Pour citer le travail d’adaptation en français :<br>
+                            <strong>Kervadec et al.</strong>, (2026) <em>Psychometric validation of the French version of the five-dimensional altered states of consciousness questionnaire (5D-ASC) and associated 11 OAV subscales.</em>
+                            <a href="https://doi.org/10.1016/j.pnpbp.2026.111770" target="_blank" rel="noopener noreferrer">Progress in Neuro-Psychopharmacology and Biological Psychiatry, 147: 111770</a>.
                         </p>
-                    
+                        <p>
+                            Pour citer les travaux originaux concernant le questionnaire :<br>
+                            <strong>Dittrich et al.</strong>, (2010) <em>5D-ASC: Questionnaire for the Assessment of Altered States of Consciousness. A Short Introduction.</em>
+                            Zurich, Switzerland:
+                            <a href="https://www.google.com/url?..." target="_blank" rel="noopener noreferrer">PSIN PLUS</a>.
+                        </p>
+                        <p>
+                            <strong>Studerus et al.</strong>, (2010) <em>Psychometric evaluation of the altered states of consciousness rating scale (OAV).</em>
+                            <a href="https://doi.org/10.1371/journal.pone.0012412" target="_blank" rel="noopener noreferrer">PLoS ONE, 5(8): e12412</a>.
+                        </p>
+                    </div>
+
+                    <div class="intro-note">
+                        <strong>Confidentialité :</strong> Aucune donnée n’est collectée, transmise ou stockée par ce site. Vos réponses ne quittent jamais votre appareil. Un fichier Excel est généré localement à la fin du questionnaire.
+                    </div>
+                  </aside>
                 </div>
             </div>
+
             <!-- Version Selection -->
             <div id="versionSelection" class="section active">
-                <div class="version-selector" style="
-    background: #f8f9fa;
-    border: 0.5px solid #ffffff;
-    border-radius: 50px 50px 50px 50px;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-    padding: 2rem;
-    color: #3a4651;
-    font-size: 1rem;
-    line-height: 1.6;">
-                    
+                <div class="panel version-selector">
                     <h2 class="satoshi-title">Choisissez votre version :</h2>
                     <div class="version-buttons">
                         <button class="version-btn" onclick="selectVersion('5D', 94)">
-                            <span>5D-ASC
-                            <br><small>Version complète - 94 items</small></span>
+                            <span>
+                                <b class="vb-num">94</b>
+                                <b class="vb-name">5D-ASC</b>
+                                <small>Version complète — les 5 dimensions et les 11 sous-échelles OAV</small>
+                            </span>
                         </button>
                         <button class="version-btn" onclick="selectVersion('11D', 42)">
-                            <span>11D-ASC
-                            <br><small>Version courte - 42 items</small></span>
+                            <span>
+                                <b class="vb-num">42</b>
+                                <b class="vb-name">11D-ASC</b>
+                                <small>Version courte — les 11 sous-échelles OAV seules</small>
+                            </span>
                         </button>
                     </div>
-                    <div style="text-align: center;">
-                        <button class="pdf-btn" onclick="downloadPDF()">
-                            <span>📄 Téléchargez la version PDF</span>
-                        </button>
-                    </div>
+                    <button class="pdf-btn" onclick="downloadPDF()">
+                        <span>📄 Téléchargez la version PDF</span>
+                    </button>
                 </div>
             </div>
 
             <!-- Demographic Section -->
             <div id="demographicSection" class="section">
-                <h2 style="margin-bottom: 1.5rem;">Informations socio-démographiques :</h2>
-                
+                <h2 class="section-title">Informations socio-démographiques :</h2>
+
                 <div class="form-group">
                     <label for="age">Âge <span class="required-indicator">*</span></label>
                     <input type="number" id="age" min="18" max="100" required>
@@ -883,21 +1226,14 @@
 
             <!-- Items Section -->
             <div id="itemsSection" class="section">
-                <div style="
-    background: #f0f4f8;
-    border: 1px solid #c8ddf2;
-    border-radius: 8px;
-    padding: 1rem;
-    margin-bottom: 2rem;
-    font-size: 0.95rem;
-    color: #3a4651;
-    text-align: justify;">
-    <strong>ℹ️</strong> Pour chaque item, vous devez cliquer sur le curseur pour enregistrer votre réponse, même si vous souhaitez indiquer la valeur 0.  
-    Lorsque la valeur affichée devient <strong style="color: #90c49c; text-shadow: 1px 1px 2px rgb(255, 255, 255);">verte</strong>, cela signifie que votre réponse est enregistrée.
-    Il est toujours possible de revenir en arrière ou de modifier vos réponses. 
-</div>
+                <div class="info-callout">
+                    <span class="info-icon">ℹ️</span>
+                    <span>Pour chaque item, vous devez cliquer sur le curseur pour enregistrer votre réponse, même si vous souhaitez indiquer la valeur 0.
+                    Lorsque la valeur affichée devient <strong class="tag-ok">verte</strong>, cela signifie que votre réponse est enregistrée.
+                    Il est toujours possible de revenir en arrière ou de modifier vos réponses.</span>
+                </div>
                 <div id="itemsContainer"></div>
-                
+
                 <div class="navigation">
                     <button class="nav-btn secondary" onclick="previousItems()">Précédent</button>
                     <span id="itemsProgress">Questions 1-5 sur X</span>
@@ -906,50 +1242,22 @@
             </div>
 
             <!-- Completion Section -->
-<div id="completionSection" class="section">
-    <div class="completion-section">
-                <h2>— Questionnaire terminé —</h2>
-                <p>Merci pour votre participation. Voici une visualisation de vos résultats :</p>
-                
-                <!-- Container pour le radar chart -->
-                <div style="
-                    max-width: 500px;
-                    margin: 2rem auto;
-                    padding: 2rem;
-                    background: rgba(255, 255, 255, 0.877);
-                    border-radius: 20px;
-                    border: 1px solid rgba(255, 255, 255, 0.2);
-                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-                    backdrop-filter: blur(10px);
-                    position: relative;
-                    overflow: hidden;">
-                    
-                    <!-- Effet de luminescence en arrière-plan -->
-                    <div style="
-                        position: absolute;
-                        inset: 0;
-                        z-index: 0;
-                        border-radius: 20px;
-                        filter: blur(15px);
-                        background: radial-gradient(circle at 30% 30%, rgba(200, 200, 200, 0.1) 0%, transparent 50%),
-            radial-gradient(circle at 70% 70%, rgba(180, 180, 180, 0.1) 0%, transparent 50%),
-            radial-gradient(circle at 50% 90%, rgba(190, 190, 190, 0.1) 0%, transparent 50%);
-                        animation: blobWiggle 10s ease-in-out infinite;">
-                    </div>
-                    <!-- Container pour le radar chart -->
-<div style="max-width: 500px; margin: 2rem auto; padding: 2rem; background: rgba(255, 255, 255, 0.1); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); backdrop-filter: blur(10px); position: relative; overflow: hidden;">
-    <div style="position: absolute; inset: 0; z-index: 0; border-radius: 20px; filter: blur(15px); background: radial-gradient(circle at 30% 30%, rgba(255, 223, 162, 0.3) 0%, transparent 50%), radial-gradient(circle at 70% 70%, rgba(181, 200, 225, 0.3) 0%, transparent 50%), radial-gradient(circle at 50% 90%, rgba(193, 230, 204, 0.3) 0%, transparent 50%); animation: blobWiggle 10s ease-in-out infinite;"></div>
-    <canvas id="resultsRadarChart" style="position: relative; z-index: 1;"></canvas>
-</div>
+            <div id="completionSection" class="section">
+                <div class="completion-section">
+                    <h2>— Questionnaire terminé —</h2>
+                    <p>Merci pour votre participation. Voici une visualisation de vos résultats :</p>
 
-<!-- Affichage des résultats détaillés -->
-<div class="results-display" id="resultsDisplay"></div>
+                    <div class="chart-card">
+                        <canvas id="resultsRadarChart"></canvas>
+                    </div>
+
+                    <div class="results-display" id="resultsDisplay"></div>
+
+                    <p>Vous pouvez désormais télécharger un fichier récapitulatif complet.</p>
+                    <button class="download-btn" onclick="downloadResults()">
+                        📄 Télécharger les résultats
+                    </button>
                 </div>
-                
-                <p style="margin-top: 2rem;">Vous pouvez désormais télécharger un fichier récapitulatif complet.</p>
-                <button class="download-btn" onclick="downloadResults()">
-                    📄 Télécharger les résultats
-                </button>
             </div>
         </div>
     </div>
@@ -1115,7 +1423,7 @@ const subscaleMapping = {
     "Synesthésie": [20, 23, 75],
     "Img. élémentaire": [33, 14, 22],
     "Img. complexe": [82, 39, 72],
-    "Sent@ment d'unité": [18, 34, 41, 42, 52],
+    "Sentiment d'unité": [18, 34, 41, 42, 52],
     "Expérience spirituelle": [9, 81, 94],
     "Perspicacité": [50, 69, 77],
     "Plénitude": [86, 91, 12],
@@ -1229,16 +1537,10 @@ const subscaleMapping = {
             let html = '';
             currentItems.forEach((item, index) => {
                 const actualIndex = startIndex + index;
-                const subscaleInfo = item.subscale ? `<small style="color: #6c757d; font-style: italic;">Dimension: ${item.subscale}</small><br><br>` : 
-                                    item.dimension ? `<small style="color: #6c757d; font-style: italic;">Dimension: ${item.dimension}</small><br><br>` : '';
                 
-                                    html += `
+                html += `
     <div class="item-container">
-        <div class="item-question">
-            <!-- <strong>Question ${actualIndex + 1}/${items.length}</strong><br> -->
-            <!-- ${subscaleInfo} -->
-            ${item.text}
-        </div>
+        <div class="item-question">${item.text}</div>
 
         <div class="vas-container">
             <!-- Barre VAS -->
@@ -1254,9 +1556,7 @@ const subscaleMapping = {
             <!-- Légendes et valeur sur la même ligne -->
             <div class="vas-row">
                 <span class="vas-label left"><strong>Non</strong>, pas plus que d'habitude<br><small>(0)</small></span>
-                <div class="vas-value ${responses['item_' + item.id] !== undefined ? 'saved' : ''}" id="value_${item.id}">
-    ${responses['item_' + item.id] || 0}
-</div>
+                <div class="vas-value ${responses['item_' + item.id] !== undefined ? 'saved' : ''}" id="value_${item.id}">${responses['item_' + item.id] || 0}</div>
                 <span class="vas-label right"><strong>Oui</strong>, bien plus que d'habitude<br><small>(100)</small></span>
             </div>
         </div>
@@ -1266,7 +1566,7 @@ const subscaleMapping = {
             
             container.innerHTML = html;
 
-            // Initialiser les jauges pour les valeurs déjà sauvegardées
+           
 currentItems.forEach(item => {
     const savedValue = responses['item_' + item.id];
     if (savedValue !== undefined) {
@@ -1276,13 +1576,13 @@ currentItems.forEach(item => {
     }
 });
             
-            // Mise à jour du compteur de progression
+          
             const progress = document.getElementById('itemsProgress');
             progress.textContent = `${startIndex + 1} – ${endIndex}`;
             
-            // Mise à jour des boutons de navigation
-            const prevBtn = document.querySelector('.navigation .nav-btn.secondary');
-            const nextBtn = document.querySelector('.navigation .nav-btn:not(.secondary)');
+           
+            const prevBtn = document.querySelector('#itemsSection .navigation .nav-btn.secondary');
+            const nextBtn = document.querySelector('#itemsSection .navigation .nav-btn:not(.secondary)');
             
             prevBtn.disabled = startIndex === 0;
             
@@ -1304,7 +1604,7 @@ function createRadarChart() {
     let data = [];
     
     if (currentVersion === '5D') {
-        // Utiliser les dimensions 5D
+
         const dimensionScores = {};
         items5D.forEach(item => {
             const score = responses['item_' + item.id];
@@ -1318,13 +1618,13 @@ function createRadarChart() {
             dimensionScores[dimension].count += 1;
         });
         
-        // Calculer les moyennes
+        
         for (const dimension in dimensionScores) {
             labels.push(dimension);
             data.push((dimensionScores[dimension].total / dimensionScores[dimension].count).toFixed(1));
         }
     } else {
-        // Utiliser les subscales 11D
+       
         const subscaleScores = {};
         items11D.forEach(item => {
             const score = responses['item_' + item.id];
@@ -1338,7 +1638,7 @@ function createRadarChart() {
             subscaleScores[subscale].count += 1;
         });
         
-        // Calculer les moyennes
+       
         for (const subscale in subscaleScores) {
             labels.push(subscale);
             data.push((subscaleScores[subscale].total / subscaleScores[subscale].count).toFixed(1));
@@ -1352,10 +1652,10 @@ function createRadarChart() {
             datasets: [{
                 label: `Moyennes ${currentVersion}-ASC`,
                 data: data,
-                borderColor: 'rgba(124, 144, 232, 0.8)',
-                backgroundColor: 'rgba(124, 144, 232, 0.2)',
+                borderColor: 'rgba(180, 115, 210, 0.9)',
+                backgroundColor: 'rgba(180, 115, 210, 0.18)',
                 borderWidth: 3,
-                pointBackgroundColor: 'rgba(124, 144, 232, 1)',
+                pointBackgroundColor: 'rgba(84, 135, 214, 1)',
                 pointBorderColor: '#fff',
                 pointBorderWidth: 2,
                 pointRadius: 6,
@@ -1372,19 +1672,19 @@ function createRadarChart() {
                     min: 0,
                     ticks: {
                         stepSize: 20,
-                        color: 'rgba(60, 67, 76, 0.7)',
+                        color: 'rgba(102, 99, 93, 0.75)',
                         font: {
                             size: 11
                         }
                     },
                     grid: {
-                        color: 'rgba(60, 67, 76, 0.2)'
+                        color: 'rgba(58, 56, 53, 0.16)'
                     },
                     angleLines: {
-                        color: 'rgba(60, 67, 76, 0.2)'
+                        color: 'rgba(58, 56, 53, 0.16)'
                     },
                     pointLabels: {
-                        color: '#3c434c',
+                        color: '#3A3835',
                         font: {
                             size: 12,
                             weight: '500'
@@ -1397,10 +1697,10 @@ function createRadarChart() {
                     display: false
                 },
                 tooltip: {
-                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                    titleColor: '#3c434c',
-                    bodyColor: '#3c434c',
-                    borderColor: 'rgba(124, 144, 232, 0.3)',
+                    backgroundColor: 'rgba(255, 255, 255, 0.96)',
+                    titleColor: '#26241F',
+                    bodyColor: '#26241F',
+                    borderColor: 'rgba(180, 115, 210, 0.35)',
                     borderWidth: 1,
                     cornerRadius: 8
                 }
@@ -1430,7 +1730,7 @@ function displayResults() {
             dimensionScores[dimension].count += 1;
         });
         
-        // Afficher les 5 dimensions
+        
         html += `
             <div class="results-section">
                 <h3>Moyennes par dimension (5D-ASC)</h3>
@@ -1456,9 +1756,10 @@ function displayResults() {
         for (const dimension in dimensionScores) {
             const average = (dimensionScores[dimension].total / dimensionScores[dimension].count);
             html += `
-                <div class="result-card ${dimensionClasses[dimension]}">
+                <div class="result-card ${dimensionClasses[dimension]}" style="--score:${average.toFixed(1)}%">
                     <div class="result-card-title">${dimensionNames[dimension]}</div>
                     <div class="result-card-value">${average.toFixed(1)}</div>
+                    <div class="result-card-bar"><i></i></div>
                     <div class="result-card-subtitle">${dimension}</div>
                 </div>
             `;
@@ -1466,7 +1767,7 @@ function displayResults() {
         
         html += `</div></div>`;
         
-        // Calculer et afficher les 11 subscales
+        
         const subscaleScores = {};
         for (const subscale in subscaleMapping) {
             subscaleScores[subscale] = { total: 0, count: 0 };
@@ -1501,9 +1802,10 @@ function displayResults() {
         for (const subscale in subscaleScores) {
             const average = (subscaleScores[subscale].total / subscaleScores[subscale].count);
             html += `
-                <div class="result-card ${subscaleClasses[subscale]}">
+                <div class="result-card ${subscaleClasses[subscale]}" style="--score:${average.toFixed(1)}%">
                     <div class="result-card-title">${subscale}</div>
                     <div class="result-card-value">${average.toFixed(1)}</div>
+                    <div class="result-card-bar"><i></i></div>
                     <div class="result-card-subtitle"></div>
                 </div>
             `;
@@ -1512,7 +1814,7 @@ function displayResults() {
         html += `</div></div>`;
         
     } else {
-        // Version 11D - afficher les subscales
+       
         const subscaleScores = {};
         items.forEach(item => {
             const score = responses['item_' + item.id];
@@ -1549,9 +1851,10 @@ function displayResults() {
         for (const subscale in subscaleScores) {
             const average = (subscaleScores[subscale].total / subscaleScores[subscale].count);
             html += `
-                <div class="result-card ${subscaleClasses[subscale]}">
+                <div class="result-card ${subscaleClasses[subscale]}" style="--score:${average.toFixed(1)}%">
                     <div class="result-card-title">${subscale}</div>
                     <div class="result-card-value">${average.toFixed(1)}</div>
+                    <div class="result-card-bar"><i></i></div>
                     <div class="result-card-subtitle"></div>
                 </div>
             `;
@@ -1571,14 +1874,15 @@ function displayResults() {
     valueElement.classList.add('active');
     valueElement.classList.add('saved');
     
-    // Mettre à jour la jauge
+    
     const progress = (value / 100) * 100;
     sliderElement.style.setProperty('--slider-progress', `${progress}%`);
     
-    // Sauvegarder la réponse (même si c'est 0)
-    responses['item_' + id] = parseInt(value);
     
-    // Forcer une mise à jour visuelle
+    responses['item_' + id] = parseInt(value);
+    updateProgressBar();
+    
+   
     setTimeout(() => {
         valueElement.classList.remove('active');
         valueElement.classList.add('saved');
@@ -1622,7 +1926,7 @@ function displayResults() {
     responses.completionTime = new Date().toISOString();
     goToSection('completionSection');
     
-    // Générer le radar chart après un petit délai pour s'assurer que le canvas est rendu
+    
     setTimeout(() => {
     createRadarChart();
     displayResults(); // Ajouter cette ligne
@@ -1634,7 +1938,6 @@ function displayResults() {
     try {
         const items = currentVersion === '5D' ? items5D : items11D;
 
-        // Calculer les moyennes par dimension/subscale
         // Calculer les moyennes par dimension/subscale
 const dimensionScores = {};
 const subscaleScores = {}; // Nouveau : pour les 11 subscales
@@ -1846,22 +2149,369 @@ if (currentVersion === '5D') {
         document.addEventListener('DOMContentLoaded', function() {
             updateProgressBar();
         });
-
-
-
     </script>
-<footer style="
-font-size: 0.8rem;
-font-style: italic;
-color: #6c757d;
-text-align: center;
-padding: 1rem 2rem;
-margin-top: 3rem;">
-© 2026 — Ewen KERVADEC 
-<br>
-Développé pour un usage académique et scientifique.   
-<br>
-Hébergement statique, sans collecte ni traitement automatisé de données personnelles.
-</footer>    
+
+    <!-- Révélation au défilement : purement décoratif, et inerte sans JS. -->
+    <script>
+    (function () {
+        if (!('IntersectionObserver' in window)) return;
+        var SEL = '.intro .panel, .version-selector, .chart-card, .result-card,'
+                + ' .results-section h3, .completion-section > h2, .completion-section > p';
+        var io = new IntersectionObserver(function (entries) {
+            for (var i = 0; i < entries.length; i++) {
+                if (entries[i].isIntersecting) {
+                    entries[i].target.classList.add('is-in');
+                    io.unobserve(entries[i].target);
+                }
+            }
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+
+        function scan() {
+            var els = document.querySelectorAll(SEL);
+            for (var i = 0; i < els.length; i++) {
+                if (els[i].dataset.rv) continue;
+                els[i].dataset.rv = '1';
+                els[i].classList.add('rv');
+                io.observe(els[i]);
+            }
+        }
+        scan();
+        // les cartes de résultats sont créées après coup : on rescanne à la volée
+        new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+    })();
+    </script>
+
+    <footer class="site-footer">
+        <div class="footer-rule" aria-hidden="true"></div>
+        © 2026 — Ewen KERVADEC
+        <br>
+        Développé pour un usage académique et scientifique.
+        <br>
+        Hébergement statique, sans collecte ni traitement automatisé de données personnelles.
+    </footer>
+
+    <!-- ============================================================
+         Champ aurore volumétrique — décoratif, WebGL pur, sans librairie.
+         Si le contexte échoue, le dégradé CSS de repli reste affiché.
+         ============================================================ -->
+    <script>
+    (function () {
+        var canvas = document.getElementById('auroraCanvas');
+        if (!canvas) return;
+
+        var gl = null;
+        try {
+            gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, powerPreference: 'low-power' })
+              || canvas.getContext('experimental-webgl');
+        } catch (e) { gl = null; }
+        if (!gl) return;
+
+        var VERT = [
+            'attribute vec2 a_pos;',
+            'void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }'
+        ].join('\n');
+
+        var FRAG = [
+            'precision highp float;',
+            'uniform vec2 u_res;',
+            'uniform float u_time;',
+            'uniform float u_veil;',
+            'uniform vec2 u_mouse;',
+
+            // Teintes du diagramme des 11 sous-échelles, adoucies : la référence
+            // est pastel, donc chaque teinte est tirée vers le blanc à la pose.
+            'const vec3 C_ORANGE  = vec3(0.949,0.663,0.231);',
+            'const vec3 C_RED     = vec3(0.914,0.322,0.361);',
+            'const vec3 C_MAGENTA = vec3(0.914,0.498,0.878);',
+            'const vec3 C_LAVEND  = vec3(0.718,0.635,0.933);',
+            'const vec3 C_BLUE    = vec3(0.494,0.714,0.937);',
+            'const vec3 C_CYAN    = vec3(0.431,0.851,0.820);',
+            'const vec3 C_GREEN   = vec3(0.337,0.839,0.557);',
+            'const vec3 C_LIME    = vec3(0.686,0.851,0.341);',
+            'const vec3 C_YELLOW  = vec3(0.945,0.874,0.373);',
+            'const vec3 WHITE     = vec3(1.000,0.999,0.997);',
+            'const vec3 GRID      = vec3(0.796,0.765,0.714);',
+
+            'float hash11(float n){ return fract(sin(n * 127.1) * 43758.5453123); }',
+            'float hash21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }',
+
+            'vec3 tint(float k){',
+            '  float m = mod(k, 9.0);',
+            '  if(m < 1.0) return C_ORANGE;',
+            '  if(m < 2.0) return C_RED;',
+            '  if(m < 3.0) return C_MAGENTA;',
+            '  if(m < 4.0) return C_LAVEND;',
+            '  if(m < 5.0) return C_BLUE;',
+            '  if(m < 6.0) return C_CYAN;',
+            '  if(m < 7.0) return C_GREEN;',
+            '  if(m < 8.0) return C_LIME;',
+            '  return C_YELLOW;',
+            '}',
+            // version pastel : c'est elle qu'on pose sur le blanc
+            'vec3 soft(float k, float amount){ return mix(WHITE, tint(k), amount); }',
+
+            // Trait pointillé : d = distance perpendiculaire, s = abscisse le long
+            // du trait. Les tirets défilent lentement le long de la ligne.
+            'float dashed(float d, float s, float w, float dash, float gap, float aa){',
+            '  float line = 1.0 - smoothstep(w, w + aa, abs(d));',
+            '  float u = mod(s, dash + gap);',
+            '  float m = 1.0 - smoothstep(dash - aa, dash + aa, u);',
+            '  return line * m;',
+            '}',
+
+            // Arc de cercle passant par A et B, flèche h. Renvoie la couverture
+            // du trait (x) et le masque de portion utile (y).
+            'vec2 arc(vec2 p, vec2 A, vec2 B, float h, float w, float aa){',
+            '  vec2 ab = B - A;',
+            '  float L = length(ab);',
+            '  if(L < 0.0001) return vec2(0.0);',
+            '  vec2 dir = ab / L;',
+            '  vec2 nrm = vec2(-dir.y, dir.x);',
+            '  float d2 = L * 0.5;',
+            '  float R  = (d2 * d2 + h * h) / (2.0 * max(abs(h), 0.0001));',
+            '  vec2 C   = A + dir * d2 - nrm * sign(h) * (R - abs(h));',
+            '  float band = 1.0 - smoothstep(w, w + aa, abs(length(p - C) - R));',
+            '  float s = dot(p - A, dir) / L;',
+            '  float m = smoothstep(-0.02, 0.06, s) * (1.0 - smoothstep(0.94, 1.02, s));',
+            '  return vec2(band, m);',
+            '}',
+
+            'void main(){',
+            '  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;',
+            '  float ax = 0.5 * u_res.x / u_res.y;',
+            '  float t  = u_time * 0.30;',
+            '  float aa = 1.6 / u_res.y;',
+
+            '  vec3 col = WHITE;',
+
+            // --- couronne de référence : centre vide, blobs tout autour --------
+            '  vec2  ring = vec2(ax * 0.82, 0.42);',
+            '  vec2  ctr  = vec2(0.0, -0.06);',
+            '  float TAU  = 6.28318;',
+
+            // --- 1. filaments : moins nombreux, plus longs, terminés par un point
+            '  vec2 F = ctr + vec2(0.02, -0.80);',
+            '  for(int j = 0; j < 8; j++){',
+            '    float fj = float(j);',
+            '    float r1 = hash11(fj * 3.17 + 5.3);',
+            '    float r2 = hash11(fj * 5.41 + 17.9);',
+            '    float side = (mod(fj, 2.0) < 1.0) ? -1.0 : 1.0;',
+            '    float a = side * (0.42 + 2.30 * fract(fj * 0.37 + 0.11)) - 1.5708;',
+            '    a += 0.17 * sin(t * 0.8 + fj);',
+            '    vec2 B = ctr + vec2(cos(a), sin(a)) * ring * (0.92 + 0.34 * r1);',
+            '    float h = side * (0.12 + 0.34 * r2) * (1.0 + 0.55 * sin(t * 1.0 + fj * 1.4));',
+            '    vec3 fc = soft(fj * 2.0 + 2.0, 0.62);',
+            '    vec2 g = arc(uv, F, B, h, 0.0008, aa);',
+            '    col = mix(col, fc, g.x * g.y * 0.40);',
+            // le point terminal : c'est lui qui transforme le trait en tige
+            '    float td = length(uv - B) - (0.008 + 0.012 * r2);',
+            '    col = mix(col, fc, (1.0 - smoothstep(-aa, aa, td)) * 0.70);',
+            '  }',
+
+            // --- 2. pastilles ---------------------------------------------------
+            '  for(int k = 0; k < 20; k++){',
+            '    float fk = float(k);',
+            '    float r1 = hash11(fk * 2.13 + 1.7);',
+            '    float r2 = hash11(fk * 4.29 + 9.1);',
+            '    float r3 = hash11(fk * 6.73 + 31.7);',
+            '    float a = fract(fk * 0.6180339887 + 0.07) * TAU;',
+            '    vec2 c = ctr + vec2(cos(a), sin(a)) * ring * (0.74 + 0.52 * r1);',
+            '    c += vec2(0.075 * sin(t * (0.7 + r2) + fk), 0.062 * cos(t * (0.6 + r3) + fk * 1.7));',
+            '    vec2 dmk = u_mouse - c;',
+            '    float dlk = length(dmk);',
+            '    c += normalize(dmk + vec2(0.0001)) * exp(-dlk * dlk * 9.0) * min(0.070, dlk * 0.55);',
+            '    float rad = mix(0.009, 0.036, r2 * r2);',
+            '    float al = 1.0 - smoothstep(rad - aa, rad + aa, length(uv - c));',
+            '    al *= 0.30 + 0.42 * (0.5 + 0.5 * sin(t * 1.8 + fk * 2.2));',
+            // rien ne doit être guillotiné par le bord supérieur
+            '    al *= 1.0 - smoothstep(0.40, 0.52, uv.y) * 0.75;',
+            // la teinte suit la position sur la couronne, pas le hasard
+            '    col = mix(col, soft(a / TAU * 9.0 + 1.5, 0.82), al);',
+            '  }',
+
+            // --- 3. formes : trois ancres, quelques moyennes, beaucoup de petites
+            '  for(int i = 0; i < 9; i++){',
+            '    float fi = float(i);',
+            '    float r1 = hash11(fi * 1.73 + 2.31);',
+            '    float r2 = hash11(fi * 2.91 + 11.7);',
+            '    float r3 = hash11(fi * 4.37 + 23.1);',
+            // rang de taille en loi de puissance : l'échelle est hiérarchisée
+            '    float rank = fi / 8.0;',
+            '    float base = mix(0.032, 0.092, pow(1.0 - rank, 2.2));',
+            // position décorrélée du rang, sinon les grosses se regroupent
+            '    float a0 = -1.5708 + fract(fi * 0.6180339887 + 0.13) * 5.45;',
+            '    float a  = a0 + 0.26 * sin(t * 0.45 + fi) + 0.14 * sin(t * (0.35 + 0.30 * r3) + fi * 2.1);',
+            '    float rr = (0.94 + 0.22 * r1) * (1.0 + 0.11 * sin(t * 0.62 + fi * 1.7));',
+            '    vec2 c = ctr + vec2(cos(a), sin(a)) * ring * rr;',
+            // attraction douce vers le pointeur. Le déplacement est plafonné à une
+            // fraction de la distance restante, sinon une forme très proche du
+            // curseur le dépasserait et se mettrait à osciller.
+            '    vec2 dm = u_mouse - c;',
+            '    float dl = length(dm);',
+            '    c += normalize(dm + vec2(0.0001)) * exp(-dl * dl * 7.0) * min(0.095, dl * 0.55);',
+            '    vec2 q = uv - c;',
+            '    float ang = atan(q.y, q.x);',
+            '    float wob = 1.0 + 0.20 * sin(3.0 * ang + t * 1.5 + fi * 1.9)',
+            '                    + 0.13 * sin(2.0 * ang - t * 1.1 + fi * 3.1);',
+            // les flancs portent les grosses formes, comme sur la référence
+            '    float sz = base * (0.82 + 0.34 * abs(cos(a)));',
+            '    sz *= 1.0 + 0.20 * sin(t * 0.85 + fi * 1.3);',
+            '    float al = 1.0 - smoothstep(-aa, aa, length(q) - sz * wob);',
+            '    al *= 1.0 - smoothstep(0.40, 0.52, uv.y) * 0.75;',
+            // teinte lue sur l\'angle : le spectre balaie la couronne, chaud à
+            // gauche, froid à droite, donc jamais deux voisines dissonantes
+            '    float hk = (a0 + 1.5708) / 5.45 * 9.0;',
+            '    float gd = clamp(0.5 + 0.62 * dot(normalize(q + vec2(0.0001)),',
+            '                     vec2(cos(fi * 1.9 + t * 0.9), sin(fi * 1.9 + t * 0.9))), 0.0, 1.0);',
+            '    vec3 fill = mix(soft(hk, 0.80), soft(hk + 1.0, 0.90), gd);',
+            // 0.72 et non 1.0 : les recouvrements se lisent en transparence
+            '    col = mix(col, fill, al * 0.95);',
+            '  }',
+
+            // --- centre franc : rien ne vient sous le titre --------------------
+            '  vec2 e = (uv - ctr) / vec2(ring.x * 0.60, ring.y * 0.62);',
+            '  col = mix(WHITE, col, smoothstep(0.55, 1.00, length(e)));',
+
+            // --- frontières : contours fermés irréguliers, tracés comme le
+            //     pourtour d\'un territoire. Six harmoniques d\'amplitude
+            //     décroissante : le contour est accidenté sans être bruité.
+            '  float g = 0.0;',
+            '  for(int b = 0; b < 2; b++){',
+            '    float fb = float(b);',
+            '    vec2 bc = ctr + vec2(0.05 - 0.11 * fb, 0.01 + 0.04 * fb);',
+            '    vec2 pb = (uv - bc) / vec2(1.0, 0.66);',
+            '    float aB = atan(pb.y, pb.x);',
+            '    float ph = t * 0.22 + fb * 2.7;',
+            '    float R  = mix(0.30, 0.47, fb);',
+            '    R *= 1.0 + 0.115 * sin(2.0  * aB + ph)',
+            '             + 0.080 * sin(3.0  * aB - ph * 1.3 + fb * 2.0)',
+            '             + 0.055 * sin(5.0  * aB + ph * 0.7)',
+            '             + 0.034 * sin(7.0  * aB - ph * 0.5 + fb)',
+            '             + 0.020 * sin(11.0 * aB + ph * 1.1)',
+            '             + 0.012 * sin(17.0 * aB - ph * 0.9);',
+            '    float d = length(pb) - R;',
+            '    float sArc = aB * 3.0 + t * 0.05;',
+            '    g = max(g, dashed(d, sArc, 0.0006, 0.135, 0.135, aa));',
+            '  }',
+            '  col = mix(col, GRID, g * 0.85);',
+
+            '  float yTop = 1.0 - gl_FragCoord.y / u_res.y;',
+            '  float veil = 1.0 - smoothstep(u_veil - 0.16, u_veil + 0.06, yTop);',
+            '  col = mix(col, WHITE, veil * 0.22);',
+
+            '  col += (hash21(gl_FragCoord.xy + fract(u_time)) - 0.5) * 0.006;',
+            '  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);',
+            '}'
+        ].join('\n');
+
+        function compile(type, src) {
+            var s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); return null; }
+            return s;
+        }
+
+        var vs = compile(gl.VERTEX_SHADER, VERT);
+        var fs = compile(gl.FRAGMENT_SHADER, FRAG);
+        if (!vs || !fs) return;
+
+        var prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+        gl.useProgram(prog);
+
+        var buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+        var loc = gl.getAttribLocation(prog, 'a_pos');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+        var uRes  = gl.getUniformLocation(prog, 'u_res');
+        var uTime = gl.getUniformLocation(prog, 'u_time');
+        var uVeil = gl.getUniformLocation(prog, 'u_veil');
+        var uMouse = gl.getUniformLocation(prog, 'u_mouse');
+        var innerEl = document.querySelector('.header-inner');
+
+        // pointeur : cible brute, puis position lissée — sans lissage le mouvement
+        // est nerveux et trahit l'effet
+        var mTarget = [0.0, 9.0], mPos = [0.0, 9.0];
+        function park(){ mTarget[0] = 0.0; mTarget[1] = 9.0; }
+        canvas.parentNode.addEventListener('pointermove', function (ev) {
+            var r = canvas.getBoundingClientRect();
+            if (r.height <= 0) return;
+            mTarget[0] = (ev.clientX - r.left - r.width * 0.5) / r.height;
+            mTarget[1] = (r.height * 0.5 - (ev.clientY - r.top)) / r.height;
+        }, { passive: true });
+        canvas.parentNode.addEventListener('pointerleave', park, { passive: true });
+
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var visible = true, running = false, started = 0, live = false;
+
+        function resize() {
+            var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            var w = Math.max(1, Math.round(canvas.clientWidth  * dpr));
+            var h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+            if (canvas.width !== w || canvas.height !== h) {
+                canvas.width = w; canvas.height = h;
+                gl.viewport(0, 0, w, h);
+            }
+            gl.uniform2f(uRes, canvas.width, canvas.height);
+
+            // fraction de la hauteur occupée par le titre : le voile s'y cale,
+            // quel que soit le nombre de lignes ou la largeur de l'écran
+            var v = 0.42;
+            if (innerEl) {
+                var hr = canvas.getBoundingClientRect();
+                var ir = innerEl.getBoundingClientRect();
+                if (hr.height > 0) v = (ir.bottom - hr.top) / hr.height;
+            }
+            gl.uniform1f(uVeil, v);
+        }
+
+        function draw(time) {
+            resize();
+            mPos[0] += (mTarget[0] - mPos[0]) * 0.06;
+            mPos[1] += (mTarget[1] - mPos[1]) * 0.06;
+            gl.uniform2f(uMouse, mPos[0], mPos[1]);
+            gl.uniform1f(uTime, still ? 8.0 : time * 0.001);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+            if (!live) { live = true; canvas.classList.add('is-live'); }
+        }
+
+        function loop(time) {
+            if (!running) return;
+            draw(time);
+            requestAnimationFrame(loop);
+        }
+
+        function start() {
+            if (running || still) return;
+            running = true;
+            requestAnimationFrame(loop);
+        }
+        function stop() { running = false; }
+
+        // une seule image si l'utilisateur a demandé moins d'animation
+        if (still) { requestAnimationFrame(draw); }
+        else {
+            start();
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) stop(); else start();
+            });
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (entries) {
+                    visible = entries[0].isIntersecting;
+                    if (visible) start(); else stop();
+                }, { threshold: 0 }).observe(canvas);
+            }
+        }
+        window.addEventListener('resize', function () { if (still) requestAnimationFrame(draw); });
+    })();
+    </script>
+
 </body>
 </html>
